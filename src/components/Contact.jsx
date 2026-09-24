@@ -20,24 +20,29 @@ const Contact = () => {
     e.preventDefault();
     setStatus({ state: 'loading', message: 'Sending message...' });
 
+    // Format the message for WhatsApp navigation to 9952813588
+    const messageText = `Hi Nitheesh,\n\nName: ${formData.name}\nEmail: ${formData.email}\nService: ${formData.service || 'General Inquiry'}\n\nMessage:\n${formData.message}`;
+    const whatsappUrl = `https://wa.me/919952813588?text=${encodeURIComponent(messageText)}`;
+
     try {
-      // Attempt backend API if running with proxy, otherwise fallback smoothly
-      const response = await fetch('/api/contact', {
+      // Background attempt to contact API if backend is running
+      fetch('/api/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(formData)
       }).catch(() => null);
 
-      if (response && response.ok) {
-        setStatus({ state: 'success', message: 'Thank you! Your message has been sent successfully.' });
-      } else {
-        // Simulated success for static hosting
-        await new Promise(resolve => setTimeout(resolve, 800));
-        setStatus({ state: 'success', message: 'Thank you! Your message has been received.' });
+      setStatus({ state: 'success', message: 'Opening WhatsApp to send your message to Nitheesh (+91 99528 13588)...' });
+      
+      // Navigate to WhatsApp
+      const newWindow = window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+      if (!newWindow || newWindow.closed || typeof newWindow.closed === 'undefined') {
+        window.location.href = whatsappUrl;
       }
+
       setFormData({ name: '', email: '', service: '', message: '' });
     } catch {
-      setStatus({ state: 'error', message: 'Something went wrong. Please reach out directly via email.' });
+      window.location.href = whatsappUrl;
     }
   };
 

@@ -27,7 +27,7 @@ const Projects = () => {
       id: 2,
       title: "HealthTrack Mobile App",
       category: "App Development",
-      image: "https://images.unsplash.com/photo-1576091160399-112ba8d25d1f?w=800&auto=format&fit=crop&q=60",
+      image: "/healthtrack.jpg",
       description: "Cross-platform health and fitness tracking app with AI-powered recommendations and social features.",
       technologies: ["React Native", "Firebase", "TensorFlow", "Node.js"],
       liveUrl: "#",
@@ -37,8 +37,7 @@ const Projects = () => {
         "Nutrition tracking",
         "Social challenges",
         "Health metrics dashboard"
-      ],
-      results: "50K+ downloads with 4.8 star rating"
+      ]
     },
     {
       id: 3,
