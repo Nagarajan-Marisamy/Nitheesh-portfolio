@@ -32,6 +32,7 @@ const Navbar = () => {
     { name: 'About', href: '#about' },
     { name: 'Services', href: '#services' },
     { name: 'Projects', href: '#projects' },
+    { name: 'Experience', href: '#experience' },
     { name: 'Testimonials', href: '#testimonials' },
     { name: 'Contact', href: '#contact' },
   ];
@@ -124,6 +125,7 @@ const Navbar = () => {
             <button 
               onClick={() => setIsOpen(true)} 
               className="text-white p-2 rounded-full hover:bg-white/10 transition-colors"
+              aria-label="Open menu"
             >
               <Menu size={28} />
             </button>
@@ -147,6 +149,7 @@ const Navbar = () => {
                 <button 
                   onClick={() => setIsOpen(false)} 
                   className="text-white p-2 rounded-full hover:bg-white/10 transition-colors"
+                  aria-label="Close menu"
                 >
                   <X size={28} />
                 </button>
@@ -160,7 +163,7 @@ const Navbar = () => {
                         href={link.href}
                         variants={itemVariants}
                         onClick={() => setIsOpen(false)}
-                        className="text-4xl font-heading font-bold text-transparent bg-clip-text bg-gradient-to-b from-white to-gray-500 hover:from-primary hover:to-secondary transition-all text-center"
+                        className="text-3xl font-heading font-bold text-transparent bg-clip-text bg-gradient-to-b from-white to-gray-500 hover:from-primary hover:to-secondary transition-all text-center"
                       >
                         {link.name}
                       </motion.a>
@@ -176,9 +179,9 @@ const Navbar = () => {
                        </a>
 
                       <div className="flex space-x-8">
-                        <a href="https://github.com" className="text-gray-400 hover:text-white transition-colors transform hover:scale-110"><Github size={24} /></a>
-                        <a href="https://linkedin.com" className="text-gray-400 hover:text-white transition-colors transform hover:scale-110"><Linkedin size={24} /></a>
-                        <a href="mailto:nitheeshengineer@gmail.com" className="text-gray-400 hover:text-white transition-colors transform hover:scale-110"><Mail size={24} /></a>
+                        <a href="https://github.com/NitheeshP19" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-white transition-colors transform hover:scale-110" aria-label="GitHub"><Github size={24} /></a>
+                        <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-white transition-colors transform hover:scale-110" aria-label="LinkedIn"><Linkedin size={24} /></a>
+                        <a href="mailto:nitheeshengineer@gmail.com" className="text-gray-400 hover:text-white transition-colors transform hover:scale-110" aria-label="Email"><Mail size={24} /></a>
                       </div>
                     </motion.div>
                  </div>

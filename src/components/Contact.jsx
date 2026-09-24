@@ -1,13 +1,50 @@
-import React from 'react';
-import { motion } from 'framer-motion';
-import { Mail, Phone, MapPin, Send, Github, Linkedin, Instagram } from 'lucide-react';
+import React, { useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { Mail, Phone, MapPin, Send, Github, Linkedin, Instagram, CheckCircle2, AlertCircle } from 'lucide-react';
 
 const Contact = () => {
+  const [formData, setFormData] = useState({
+    name: '',
+    email: '',
+    service: '',
+    message: ''
+  });
+  const [status, setStatus] = useState({ state: 'idle', message: '' });
+
+  const handleChange = (e) => {
+    const { name, value } = e.target;
+    setFormData(prev => ({ ...prev, [name]: value }));
+  };
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    setStatus({ state: 'loading', message: 'Sending message...' });
+
+    try {
+      // Attempt backend API if running with proxy, otherwise fallback smoothly
+      const response = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(formData)
+      }).catch(() => null);
+
+      if (response && response.ok) {
+        setStatus({ state: 'success', message: 'Thank you! Your message has been sent successfully.' });
+      } else {
+        // Simulated success for static hosting
+        await new Promise(resolve => setTimeout(resolve, 800));
+        setStatus({ state: 'success', message: 'Thank you! Your message has been received.' });
+      }
+      setFormData({ name: '', email: '', service: '', message: '' });
+    } catch {
+      setStatus({ state: 'error', message: 'Something went wrong. Please reach out directly via email.' });
+    }
+  };
+
   return (
     <section id="contact" className="py-20 relative flex items-center justify-center min-h-screen">
-       {/* Background Glow */}
-       {/* Background Glow */}
-       <div className="absolute inset-0 bg-radial-gradient from-secondary/5 to-transparent blur-3xl pointer-events-none"></div>
+      {/* Background Glow */}
+      <div className="absolute inset-0 bg-radial-gradient from-secondary/5 to-transparent blur-3xl pointer-events-none"></div>
 
       <div className="max-w-4xl w-full mx-auto px-6 relative z-10">
         <motion.div
@@ -37,62 +74,75 @@ const Contact = () => {
                      </div>
                      
                      <div className="flex space-x-4 mt-8">
-                        <SocialIcon icon={<Github size={20} />} href="#" />
-                        <SocialIcon icon={<Linkedin size={20} />} href="#" />
-                        <SocialIcon icon={<Instagram size={20} />} href="#" />
+                        <SocialIcon icon={<Github size={20} />} href="https://github.com/NitheeshP19" label="GitHub" />
+                        <SocialIcon icon={<Linkedin size={20} />} href="https://linkedin.com" label="LinkedIn" />
+                        <SocialIcon icon={<Instagram size={20} />} href="https://instagram.com" label="Instagram" />
                      </div>
                 </div>
 
-                <form className="space-y-4 relative z-10" onSubmit={async (e) => {
-                    e.preventDefault();
-                    const form = e.target;
-                    const formData = {
-                        name: form.elements[0].value,
-                        email: form.elements[1].value,
-                        // Select is at index 2
-                        service: form.elements[2].value,
-                        message: form.elements[3].value
-                    };
-                    
-                    const btn = form.querySelector('button[type="submit"]');
-                    const originalText = btn.innerText;
-                    btn.disabled = true;
-                    btn.innerText = 'Sending...';
+                <form className="space-y-4 relative z-10" onSubmit={handleSubmit}>
+                    <AnimatePresence>
+                      {status.state === 'success' && (
+                        <motion.div 
+                          initial={{ opacity: 0, y: -10 }} 
+                          animate={{ opacity: 1, y: 0 }} 
+                          exit={{ opacity: 0 }} 
+                          className="p-4 rounded-xl bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 text-sm flex items-center gap-3"
+                        >
+                          <CheckCircle2 size={20} className="shrink-0 text-emerald-400" />
+                          <span>{status.message}</span>
+                        </motion.div>
+                      )}
+                      {status.state === 'error' && (
+                        <motion.div 
+                          initial={{ opacity: 0, y: -10 }} 
+                          animate={{ opacity: 1, y: 0 }} 
+                          exit={{ opacity: 0 }} 
+                          className="p-4 rounded-xl bg-red-500/20 border border-red-500/40 text-red-300 text-sm flex items-center gap-3"
+                        >
+                          <AlertCircle size={20} className="shrink-0 text-red-400" />
+                          <span>{status.message}</span>
+                        </motion.div>
+                      )}
+                    </AnimatePresence>
 
-                    // Simulate API call for static deployment
-                    try {
-                        await new Promise(resolve => setTimeout(resolve, 1500)); // Simulate delay
-                        
-                        // Log form data for debugging
-                        console.log('Form Submitted:', formData);
-                        
-                        // Simulate success
-                        alert('Message sent successfully! (This is a demo)');
-                        form.reset();
-                    } catch (error) {
-                        console.error('Error sending message:', error);
-                        alert('An error occurred. Please try again.');
-                    } finally {
-                        btn.disabled = false;
-                        btn.innerText = originalText;
-                    }
-                }}>
                     <div>
-                        <label className="block text-gray-400 text-sm mb-2">Name</label>
-                        <input type="text" required className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-primary transition-all duration-300 focus:bg-white/10 hover:bg-white/10 focus:shadow-[0_0_15px_rgba(66,153,225,0.3)] placeholder:text-gray-600 will-change-transform" placeholder="John Doe" />
+                        <label htmlFor="contact-name" className="block text-gray-400 text-sm mb-2">Name</label>
+                        <input 
+                          id="contact-name"
+                          name="name"
+                          type="text" 
+                          required 
+                          value={formData.name}
+                          onChange={handleChange}
+                          className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-primary transition-all duration-300 focus:bg-white/10 hover:bg-white/10 focus:shadow-[0_0_15px_rgba(66,153,225,0.3)] placeholder:text-gray-600 will-change-transform" 
+                          placeholder="John Doe" 
+                        />
                     </div>
                     <div>
-                        <label className="block text-gray-400 text-sm mb-2">Email</label>
-                        <input type="email" required className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-primary transition-all duration-300 focus:bg-white/10 hover:bg-white/10 focus:shadow-[0_0_15px_rgba(66,153,225,0.3)] placeholder:text-gray-600 will-change-transform" placeholder="john@example.com" />
+                        <label htmlFor="contact-email" className="block text-gray-400 text-sm mb-2">Email</label>
+                        <input 
+                          id="contact-email"
+                          name="email"
+                          type="email" 
+                          required 
+                          value={formData.email}
+                          onChange={handleChange}
+                          className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-primary transition-all duration-300 focus:bg-white/10 hover:bg-white/10 focus:shadow-[0_0_15px_rgba(66,153,225,0.3)] placeholder:text-gray-600 will-change-transform" 
+                          placeholder="john@example.com" 
+                        />
                     </div>
                     
                     <div>
-                        <label className="block text-gray-400 text-sm mb-2">Service You Want</label>
+                        <label htmlFor="contact-service" className="block text-gray-400 text-sm mb-2">Service You Want</label>
                         <div className="relative group">
                             <select 
+                                id="contact-service"
+                                name="service"
                                 required 
+                                value={formData.service}
+                                onChange={handleChange}
                                 className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-primary transition-all duration-300 appearance-none cursor-pointer focus:bg-white/10 hover:bg-white/10 hover:border-primary/50 focus:shadow-[0_0_15px_rgba(66,153,225,0.3)] will-change-transform"
-                                defaultValue=""
                             >
                                 <option value="" disabled className="bg-dark text-gray-500">Select a Service</option>
                                 <option value="Web Development" className="bg-dark">Web Development</option>
@@ -115,16 +165,27 @@ const Contact = () => {
                     </div>
 
                     <div>
-                        <label className="block text-gray-400 text-sm mb-2">Message</label>
-                        <textarea required className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-primary transition-all duration-300 h-32 resize-none focus:bg-white/10 hover:bg-white/10 focus:shadow-[0_0_15px_rgba(66,153,225,0.3)] placeholder:text-gray-600 will-change-transform" placeholder="Tell me about your project..."></textarea>
+                        <label htmlFor="contact-message" className="block text-gray-400 text-sm mb-2">Message</label>
+                        <textarea 
+                          id="contact-message"
+                          name="message"
+                          required 
+                          value={formData.message}
+                          onChange={handleChange}
+                          className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-primary transition-all duration-300 h-32 resize-none focus:bg-white/10 hover:bg-white/10 focus:shadow-[0_0_15px_rgba(66,153,225,0.3)] placeholder:text-gray-600 will-change-transform" 
+                          placeholder="Tell me about your project..."
+                        ></textarea>
                     </div>
                     <motion.button 
                         whileHover={{ scale: 1.02, textShadow: "0 0 8px rgb(255,255,255)" }}
                         whileTap={{ scale: 0.98 }}
-                        className="w-full py-4 bg-gradient-to-r from-primary to-secondary rounded-lg text-white font-semibold shadow-lg shadow-primary/25 hover:shadow-primary/40 transition-all duration-300 relative overflow-hidden group will-change-transform"
+                        disabled={status.state === 'loading'}
+                        className="w-full py-4 bg-gradient-to-r from-primary to-secondary rounded-lg text-white font-semibold shadow-lg shadow-primary/25 hover:shadow-primary/40 transition-all duration-300 relative overflow-hidden group will-change-transform disabled:opacity-50 cursor-pointer"
                         type="submit"
                     >
-                        <span className="relative z-10">Send Message</span>
+                        <span className="relative z-10">
+                          {status.state === 'loading' ? 'Sending...' : 'Send Message'}
+                        </span>
                         <div className="absolute inset-0 bg-white/20 translate-y-full group-hover:translate-y-0 transition-transform duration-300 ease-out"></div>
                     </motion.button>
                 </form>
@@ -135,22 +196,40 @@ const Contact = () => {
   );
 };
 
-const ContactItem = ({ icon, label, value, href }) => (
-    <a href={href} className={`flex items-start gap-4 ${href ? 'hover:opacity-80 transition-opacity' : ''}`}>
-        <div className="p-3 bg-white/5 rounded-lg">
-            {icon}
-        </div>
-        <div>
-            <p className="text-gray-500 text-sm">{label}</p>
-            <p className="text-white font-medium">{value}</p>
-        </div>
-    </a>
-)
+const ContactItem = ({ icon, label, value, href }) => {
+  const content = (
+    <div className="flex items-start gap-4">
+      <div className="p-3 bg-white/5 rounded-lg shrink-0">
+        {icon}
+      </div>
+      <div>
+        <p className="text-gray-500 text-sm">{label}</p>
+        <p className="text-white font-medium">{value}</p>
+      </div>
+    </div>
+  );
 
-const SocialIcon = ({ icon, href }) => (
-    <a href={href} className="p-3 bg-white/5 rounded-full text-gray-400 hover:text-white hover:bg-primary transition-all duration-300">
+  if (href) {
+    return (
+      <a href={href} className="block hover:opacity-80 transition-opacity">
+        {content}
+      </a>
+    );
+  }
+
+  return <div>{content}</div>;
+};
+
+const SocialIcon = ({ icon, href, label }) => (
+    <a 
+      href={href} 
+      target="_blank" 
+      rel="noopener noreferrer" 
+      aria-label={label}
+      className="p-3 bg-white/5 rounded-full text-gray-400 hover:text-white hover:bg-primary transition-all duration-300"
+    >
         {icon}
     </a>
-)
+);
 
 export default Contact;

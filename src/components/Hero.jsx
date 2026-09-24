@@ -109,7 +109,10 @@ const Hero = () => {
         animate={{ opacity: 1, y: [0, 10, 0] }}
         transition={{ delay: 2, duration: 2, repeat: Infinity }}
         className="absolute bottom-10 left-1/2 -translate-x-1/2 text-gray-400 z-20 cursor-pointer hidden md:block" // Hidden on small mobile to give more space
-        onClick={() => document.getElementById('about').scrollIntoView({ behavior: 'smooth' })}
+        onClick={() => {
+          const el = document.getElementById('about');
+          if (el) el.scrollIntoView({ behavior: 'smooth' });
+        }}
       >
         <ChevronDown size={32} />
       </motion.div>

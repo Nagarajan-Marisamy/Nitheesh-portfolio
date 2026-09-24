@@ -122,11 +122,12 @@ const NumberDisplay = ({ value }) => {
     const ref = useRef(null);
 
     useEffect(() => {
-        return value.onChange((latest) => {
+        const unsubscribe = value.on("change", (latest) => {
             if (ref.current) {
                 ref.current.textContent = Math.floor(latest);
             }
         });
+        return () => unsubscribe();
     }, [value]);
 
     return <span ref={ref}>0</span>;
