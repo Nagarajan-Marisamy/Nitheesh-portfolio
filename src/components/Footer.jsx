@@ -7,22 +7,22 @@ const Footer = () => {
       <div className="max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-6">
         <div className="text-center md:text-left">
           <h3 className="text-2xl font-bold font-heading text-white">
-            Nitheesh<span className="text-primary">.P</span>
+            Nexavanta <span className="text-primary">Tech Solutions</span>
           </h3>
           <p className="text-gray-400 mt-2 text-sm">
-            Building digital experiences that matter.
+            Coimbatore &bull; Building digital experiences that matter.
           </p>
         </div>
 
         <div className="flex space-x-6">
           <SocialLink href="https://github.com/NitheeshP19" icon={<Github size={20} />} label="GitHub" />
-          <SocialLink href="https://linkedin.com" icon={<Linkedin size={20} />} label="LinkedIn" />
+          <SocialLink href="https://www.linkedin.com/company/nexavanta-tech-solutions" icon={<Linkedin size={20} />} label="LinkedIn" />
           <SocialLink href="https://instagram.com" icon={<Instagram size={20} />} label="Instagram" />
           <SocialLink href="mailto:nitheeshengineer@gmail.com" icon={<Mail size={20} />} label="Email" />
         </div>
 
         <div className="text-gray-500 text-sm">
-          &copy; {new Date().getFullYear()} Nitheesh P. All rights reserved.
+          &copy; {new Date().getFullYear()} Nexavanta Tech Solutions. All rights reserved.
         </div>
       </div>
     </footer>

@@ -33,8 +33,6 @@ const Navbar = () => {
     { name: 'Team', href: '#team' },
     { name: 'Services', href: '#services' },
     { name: 'Projects', href: '#projects' },
-    { name: 'Experience', href: '#experience' },
-    { name: 'Testimonials', href: '#testimonials' },
     { name: 'Contact', href: '#contact' },
   ];
 
@@ -80,14 +78,14 @@ const Navbar = () => {
             href="#home" 
             initial={{ opacity: 0, x: -20 }}
             animate={{ opacity: 1, x: 0 }}
-            className="text-2xl font-bold font-heading text-white tracking-wider relative z-50 flex items-center gap-2 group"
+            className="text-lg sm:text-xl lg:text-2xl font-bold font-heading text-white tracking-wide relative z-50 flex items-center gap-1.5 group shrink-0"
           >
-            <span className="bg-clip-text text-transparent bg-gradient-to-r from-white to-gray-400 group-hover:from-primary group-hover:to-secondary transition-all duration-300">Nitheesh</span>
-            <span className="text-primary group-hover:text-white transition-colors duration-300">.P</span>
+            <span className="bg-clip-text text-transparent bg-gradient-to-r from-white to-gray-400 group-hover:from-primary group-hover:to-secondary transition-all duration-300">Nexavanta</span>
+            <span className="text-primary group-hover:text-white transition-colors duration-300">Tech Solutions</span>
           </motion.a>
 
           {/* Desktop Links */}
-          <div className="hidden md:flex items-center space-x-2">
+          <div className="hidden md:flex items-center space-x-1 lg:space-x-2">
             {navLinks.map((link, index) => (
               <motion.a
                 key={link.name}
@@ -97,7 +95,7 @@ const Navbar = () => {
                 transition={{ delay: index * 0.1 }}
                 onMouseEnter={() => setHoveredIndex(index)}
                 onMouseLeave={() => setHoveredIndex(null)}
-                className="relative px-4 py-2 text-sm font-medium text-gray-300 hover:text-white transition-colors"
+                className="relative px-2.5 lg:px-4 py-2 text-sm font-medium text-gray-300 hover:text-white transition-colors"
               >
                 <span className="relative z-10">{link.name}</span>
                 {hoveredIndex === index && (
@@ -115,7 +113,7 @@ const Navbar = () => {
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
               href="#contact"
-              className="ml-4 px-6 py-2 bg-gradient-to-r from-primary to-secondary rounded-full text-white font-medium shadow-lg shadow-primary/25 hover:shadow-primary/50 transition-all"
+              className="ml-2 lg:ml-4 px-4 lg:px-6 py-2 bg-gradient-to-r from-primary to-secondary rounded-full text-white text-sm lg:text-base font-medium shadow-lg shadow-primary/25 hover:shadow-primary/50 transition-all whitespace-nowrap"
             >
               Let's Talk
             </motion.a>
@@ -181,7 +179,7 @@ const Navbar = () => {
 
                       <div className="flex space-x-8">
                         <a href="https://github.com/NitheeshP19" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-white transition-colors transform hover:scale-110" aria-label="GitHub"><Github size={24} /></a>
-                        <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-white transition-colors transform hover:scale-110" aria-label="LinkedIn"><Linkedin size={24} /></a>
+                        <a href="https://www.linkedin.com/company/nexavanta-tech-solutions" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-white transition-colors transform hover:scale-110" aria-label="LinkedIn"><Linkedin size={24} /></a>
                         <a href="mailto:nitheeshengineer@gmail.com" className="text-gray-400 hover:text-white transition-colors transform hover:scale-110" aria-label="Email"><Mail size={24} /></a>
                       </div>
                     </motion.div>
