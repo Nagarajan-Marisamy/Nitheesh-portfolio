@@ -2,7 +2,7 @@ import React, { Suspense } from 'react';
 import { Canvas } from '@react-three/fiber';
 import { Environment, Float } from '@react-three/drei';
 import { motion } from 'framer-motion';
-import { ArrowRight, Download, ChevronDown } from 'lucide-react';
+import { ArrowRight, ChevronDown } from 'lucide-react';
 import LiquidOrb from './VFX/LiquidOrb';
 import TextReveal from './VFX/TextReveal';
 
@@ -40,7 +40,7 @@ const Hero = () => {
           className="mb-8 inline-block"
         >
           <span className="px-4 py-1.5 rounded-full border border-white/10 bg-white/5 text-xs md:text-sm font-medium text-cyan-400 backdrop-blur-md">
-            Available for New Projects
+            Nexavanta Tech Solutions • Coimbatore
           </span>
         </motion.div>
 
@@ -74,8 +74,8 @@ const Hero = () => {
           transition={{ duration: 0.8, delay: 0.4 }}
           className="text-base md:text-xl text-gray-300 max-w-xl md:max-w-2xl mx-auto mb-10 md:mb-12 leading-relaxed px-4"
         >
-          I architect immersive web solutions that blend technical excellence with cinematic visuals. 
-          Specializing in scalable full-stack applications and high-performance 3D interfaces.
+          At Nexavanta Tech Solutions, we architect immersive web solutions that blend technical excellence with cinematic visuals. 
+          We specialize in scalable full-stack applications and high-performance 3D interfaces.
         </motion.p>
 
         <motion.div
@@ -92,13 +92,6 @@ const Hero = () => {
              <span className="relative flex items-center justify-center gap-2">
                Start a Project <ArrowRight size={20} className="group-hover:translate-x-1 transition-transform" />
              </span>
-          </a>
-
-          <a
-            href="/resume.pdf"
-            className="w-full sm:w-auto px-8 py-4 bg-transparent border border-white/20 text-white rounded-full font-bold hover:bg-white/5 transition-all hover:scale-105 flex items-center justify-center gap-2"
-          >
-            Download CV <Download size={20} />
           </a>
         </motion.div>
       </div>

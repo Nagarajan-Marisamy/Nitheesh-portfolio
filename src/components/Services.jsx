@@ -1,7 +1,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 
-import { Layout, Smartphone, Video, Film, Camera, Zap, Globe, Search, Cloud } from 'lucide-react';
+import { Layout, Smartphone, Video, Film, Camera, Zap, Search, Cloud } from 'lucide-react';
 
 
 
@@ -14,12 +14,12 @@ const Services = () => {
   const servicesData = [
     {
       title: "Web Development",
-      description: "Crafting scalable, high-performance web applications using modern architectures. From responsive landing pages to complex enterprise solutions, I deliver clean, maintainable code that drives business growth.",
+      description: "Crafting scalable, high-performance web applications using modern architectures. From responsive landing pages to complex enterprise solutions, we deliver clean, maintainable code that drives business growth.",
       icon: <Layout className="w-8 h-8 text-primary" />
     },
     {
       title: "App Development",
-      description: "Engineering intuitive, cross-platform mobile experiences. utilizing React Native to build robust applications that provide seamless user interactions across Android and iOS ecosystems.",
+      description: "Engineering intuitive, cross-platform mobile experiences, utilizing React Native to build robust applications that provide seamless user interactions across Android and iOS ecosystems.",
       icon: <Smartphone className="w-8 h-8 text-secondary" />
     },
     {
@@ -87,10 +87,10 @@ const Services = () => {
           className="text-center mb-16"
         >
           <h2 className="text-4xl md:text-5xl font-bold font-heading mb-4">
-            My <span className="text-gradient">Services</span>
+            Our <span className="text-gradient">Services</span>
           </h2>
           <p className="text-gray-400 max-w-2xl mx-auto">
-            I offer a comprehensive suite of creative and technical services designed to transform your digital presence and drive business growth. 
+            We offer a comprehensive suite of creative and technical services designed to transform your digital presence and drive business growth. 
           </p>
         </motion.div>
 

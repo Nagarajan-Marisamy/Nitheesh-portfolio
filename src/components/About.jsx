@@ -1,6 +1,6 @@
 import React, { useRef } from 'react';
 import { motion, useScroll, useSpring } from 'framer-motion';
-import { Code, Palette, Zap, GraduationCap, Globe } from 'lucide-react';
+import { Code, Palette, MapPin, Globe } from 'lucide-react';
 
 const About = () => {
   const ref = useRef(null);
@@ -31,10 +31,10 @@ const About = () => {
           className="text-center mb-20"
         >
           <h2 className="text-4xl md:text-5xl font-bold font-heading mb-4">
-            My <span className="text-gradient">Journey</span>
+            About <span className="text-gradient">Us</span>
           </h2>
           <p className="text-gray-400 max-w-xl mx-auto">
-            From coding logic to crafting visuals, here is the story of how I blend engineering with artistry.
+            From solid engineering to thoughtful visuals, here is how our team at Nexavanta Tech Solutions builds digital products.
           </p>
         </motion.div>
 
@@ -52,33 +52,33 @@ const About = () => {
               side="left"
               icon={<Code size={24} />}
               title="The Foundation"
-              subtitle="Full Stack Developer"
-              description="It started with a curiosity for how things work. I dove deep into the MERN stack, mastering the logic behind scalable web applications. Writing clean, efficient code became my first art form."
+              subtitle="Full-Stack Engineering"
+              description="Our work is rooted in clean, reliable software architecture. We build responsive web applications and scalable backend systems tailored to real business workflows."
               tags={["React", "Node.js", "MongoDB", "Express"]}
             />
              <TimelineItem 
               side="right"
               icon={<Palette size={24} />}
               title="The Vision"
-              subtitle="VFX & Design"
-              description="Logic needed beauty. I expanded my horizon into Visual Effects and UI/UX design, realizing that a great product must not only function flawlessly but also look cinematic and immersive."
+              subtitle="VFX & UI/UX Design"
+              description="Great software should feel effortless to use. We combine thoughtful interface design, visual effects, and motion graphics so every product looks sharp and feels intuitive."
               tags={["After Effects", "Figma", "Blender", "Motion Graphics"]}
             />
             <TimelineItem 
               side="left"
-              icon={<GraduationCap size={24} />}
-              title="The Pursuit"
-              subtitle="B.Tech IT at KPRIET"
-              description="Currently honing my skills in Information Technology, bridging the gap between theoretical knowledge and real-world application. Every project is a step towards perfection."
-              tags={["Information Technology", "Engineering", "Innovation"]}
+              icon={<MapPin size={24} />}
+              title="Our Roots"
+              subtitle="Based in Coimbatore"
+              description="Operating from Coimbatore, Nexavanta Tech Solutions brings together engineering discipline and creative problem-solving to support growing businesses across industries."
+              tags={["Coimbatore", "Engineering", "Innovation"]}
             />
              <TimelineItem 
               side="right"
               icon={<Globe size={24} />}
-              title="The Mission"
-              subtitle="Building the Future"
-              description="Today, I stand at the intersection of technology and creativity. My goal is to build digital experiences that tell a story, solve problems, and leave a lasting impact."
-              tags={["Freelancing", "Open Source", "Content Creation"]}
+              title="Our Mission"
+              subtitle="Building for Businesses"
+              description="We partner with businesses to create websites, apps, and digital experiences that communicate clearly, streamline operations, and leave a lasting impression online."
+              tags={["Web Solutions", "App Development", "Digital Craft"]}
             />
           </div>
         </div>

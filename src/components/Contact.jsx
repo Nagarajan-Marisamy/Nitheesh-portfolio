@@ -21,7 +21,7 @@ const Contact = () => {
     setStatus({ state: 'loading', message: 'Sending message...' });
 
     // Format the message for WhatsApp navigation to 9952813588
-    const messageText = `Hi Nitheesh,\n\nName: ${formData.name}\nEmail: ${formData.email}\nService: ${formData.service || 'General Inquiry'}\n\nMessage:\n${formData.message}`;
+    const messageText = `Hi Nexavanta,\n\nName: ${formData.name}\nEmail: ${formData.email}\nService: ${formData.service || 'General Inquiry'}\n\nMessage:\n${formData.message}`;
     const whatsappUrl = `https://wa.me/919952813588?text=${encodeURIComponent(messageText)}`;
 
     try {
@@ -32,7 +32,7 @@ const Contact = () => {
         body: JSON.stringify(formData)
       }).catch(() => null);
 
-      setStatus({ state: 'success', message: 'Opening WhatsApp to send your message to Nitheesh (+91 99528 13588)...' });
+      setStatus({ state: 'success', message: 'Opening WhatsApp to send your message to Nexavanta Tech Solutions (+91 99528 13588)...' });
       
       // Navigate to WhatsApp
       const newWindow = window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
@@ -69,7 +69,7 @@ const Contact = () => {
                         Let's <span className="text-gradient">Connect</span>
                      </h2>
                      <p className="text-gray-400 mb-8 leading-relaxed">
-                        Have a project in mind or just want to say hi? I'm always open to discussing new ideas and opportunities.
+                        Have a project in mind or just want to say hi? We're always open to discussing new ideas and opportunities.
                      </p>
 
                      <div className="space-y-6">
@@ -80,7 +80,7 @@ const Contact = () => {
                      
                      <div className="flex space-x-4 mt-8">
                         <SocialIcon icon={<Github size={20} />} href="https://github.com/NitheeshP19" label="GitHub" />
-                        <SocialIcon icon={<Linkedin size={20} />} href="https://linkedin.com" label="LinkedIn" />
+                        <SocialIcon icon={<Linkedin size={20} />} href="https://www.linkedin.com/company/nexavanta-tech-solutions" label="LinkedIn" />
                         <SocialIcon icon={<Instagram size={20} />} href="https://instagram.com" label="Instagram" />
                      </div>
                 </div>
@@ -178,7 +178,7 @@ const Contact = () => {
                           value={formData.message}
                           onChange={handleChange}
                           className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-primary transition-all duration-300 h-32 resize-none focus:bg-white/10 hover:bg-white/10 focus:shadow-[0_0_15px_rgba(66,153,225,0.3)] placeholder:text-gray-600 will-change-transform" 
-                          placeholder="Tell me about your project..."
+                          placeholder="Tell us about your project..."
                         ></textarea>
                     </div>
                     <motion.button 

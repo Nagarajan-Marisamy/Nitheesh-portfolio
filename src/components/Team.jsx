@@ -14,7 +14,7 @@ const founders = [
     name: 'Nagarajan M',
     initials: 'NM',
     role: 'Co-Founder',
-    bio: 'B.Tech Information Technology student at KPRIET, Coimbatore.',
+    bio: 'Full stack development, embedded systems and cybersecurity.',
     github: 'https://github.com/Nagarajan-Marisamy',
     linkedin: 'https://linkedin.com/in/naga-rajan-m',
   },
