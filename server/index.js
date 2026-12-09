@@ -19,20 +19,37 @@ app.get('/api/health', (req, res) => {
   res.json({ status: 'ok', message: 'Server is running' });
 });
 
-app.post('/api/contact', (req, res) => {
-  const { name, email, message } = req.body;
-  
-  // In a real app, you would send an email here using nodemailer or similar
-  console.log('Received contact form submission:', { name, email, message });
-  
-  // Simulate success
-  res.status(200).json({ success: true, message: 'Message sent successfully!' });
-});
-
 const csvEscape = (value) => {
   const str = String(value ?? '').replace(/\r?\n/g, ' ');
   return `"${str.replace(/"/g, '""')}"`;
 };
+
+app.post('/api/contact', (req, res) => {
+  try {
+    const { name = '', email = '', service = 'General Inquiry', message = '' } = req.body || {};
+
+    if (!name || !email || !message) {
+      return res.status(400).json({ success: false, message: 'Name, email, and message are required.' });
+    }
+
+    const serverDir = path.resolve('server');
+    const csvPath = path.join(serverDir, 'contact-messages.csv');
+    fs.mkdirSync(serverDir, { recursive: true });
+
+    if (!fs.existsSync(csvPath)) {
+      const header = ['Submitted At', 'Name', 'Email', 'Service', 'Message'].join(',') + '\n';
+      fs.writeFileSync(csvPath, header, 'utf8');
+    }
+
+    const row = [new Date().toISOString(), name, email, service, message].map(csvEscape).join(',') + '\n';
+    fs.appendFileSync(csvPath, row, 'utf8');
+
+    return res.status(200).json({ success: true, message: 'Message stored in contact-messages.csv' });
+  } catch (err) {
+    console.error('Failed to store contact message:', err);
+    return res.status(500).json({ success: false, message: 'Failed to store contact message.' });
+  }
+});
 
 app.post('/api/careers/apply', (req, res) => {
   try {

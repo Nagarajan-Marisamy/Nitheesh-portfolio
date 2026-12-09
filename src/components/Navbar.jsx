@@ -196,7 +196,7 @@ const Navbar = () => {
                       <div className="flex space-x-8">
                         <a href="https://github.com/NitheeshP19" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-white transition-colors transform hover:scale-110" aria-label="GitHub"><Github size={24} /></a>
                         <a href="https://www.linkedin.com/company/nexavanta-tech-solutions" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-white transition-colors transform hover:scale-110" aria-label="LinkedIn"><Linkedin size={24} /></a>
-                        <a href="mailto:nitheeshengineer@gmail.com" className="text-gray-400 hover:text-white transition-colors transform hover:scale-110" aria-label="Email"><Mail size={24} /></a>
+                        <a href="mailto:info@nexavanta.me" className="text-gray-400 hover:text-white transition-colors transform hover:scale-110" aria-label="Email"><Mail size={24} /></a>
                       </div>
                     </motion.div>
                  </div>
