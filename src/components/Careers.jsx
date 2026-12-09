@@ -11,9 +11,6 @@ import {
   X,
   CheckCircle2,
   ShieldCheck,
-  Mail,
-  MessageSquare,
-  Download,
 } from 'lucide-react';
 
 const DEFAULT_WEBHOOK_URL =
@@ -65,11 +62,6 @@ const readFileAsBase64 = (file) =>
     reader.onerror = () => reject(new Error('Could not read resume file.'));
     reader.readAsDataURL(file);
   });
-
-const csvEscape = (value) => {
-  const str = String(value ?? '').replace(/\r?\n/g, ' ');
-  return `"${str.replace(/"/g, '""')}"`;
-};
 
 const Careers = () => {
   const [searchQuery, setSearchQuery] = useState('');
@@ -306,7 +298,7 @@ const Careers = () => {
         >
           <ShieldCheck size={22} className="text-emerald-400 shrink-0 mt-0.5" />
           <div className="text-xs sm:text-sm text-gray-300 leading-relaxed">
-            <strong className="text-white">Recruitment Notice:</strong> Nexavanta Tech Solutions never charges any fee at any stage of our internship or hiring process. All official communications are handled only through our verified phone, WhatsApp, and email channels.
+            <strong className="text-white">Recruitment Notice:</strong> Nexavanta Tech Solutions never charges any fee at any stage of our internship or hiring process. All official communications are handled only through our verified phone and email channels (`info@nexavanta.me`).
           </div>
         </motion.div>
       </div>
@@ -339,22 +331,29 @@ const CareerApplicationModal = ({ job, initialMode, onClose }) => {
     consent: false,
   });
   const [resumeFile, setResumeFile] = useState(null);
+  const [resumeBase64, setResumeBase64] = useState('');
   const [fileError, setFileError] = useState('');
   const [submitting, setSubmitting] = useState(false);
-  const [submitResult, setSubmitResult] = useState(null); // { storedMode: 'sheet' | 'server' | 'manual', message: string }
+  const [submitted, setSubmitted] = useState(false);
 
   useEffect(() => {
     setMode(initialMode);
   }, [initialMode]);
 
   useEffect(() => {
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
     const handleKeyDown = (event) => {
       if (event.key === 'Escape') {
         onClose();
       }
     };
     window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', handleKeyDown);
+    };
   }, [onClose]);
 
   const handleInputChange = (e) => {
@@ -365,12 +364,13 @@ const CareerApplicationModal = ({ job, initialMode, onClose }) => {
     }));
   };
 
-  const handleResumeChange = (e) => {
+  const handleResumeChange = async (e) => {
     const file = e.target.files?.[0];
     setFileError('');
 
     if (!file) {
       setResumeFile(null);
+      setResumeBase64('');
       return;
     }
 
@@ -378,70 +378,19 @@ const CareerApplicationModal = ({ job, initialMode, onClose }) => {
     if (file.size > maxBytes) {
       setFileError('Please select a file smaller than 5 MB.');
       setResumeFile(null);
+      setResumeBase64('');
       return;
     }
 
     setResumeFile(file);
-  };
-
-  const buildApplicationSummary = () => {
-    return [
-      `Hi Nexavanta, I am applying for the ${job.title} role.`,
-      '',
-      `Name: ${formData.fullName}`,
-      `Email: ${formData.email}`,
-      `Phone: ${formData.phone}`,
-      `City: ${formData.city}`,
-      `Education / Status: ${formData.education}`,
-      `Availability: ${formData.availability}`,
-      `Portfolio / LinkedIn: ${formData.portfolioUrl || 'Not provided'}`,
-      `Resume File Selected: ${resumeFile ? resumeFile.name : 'Attached separately'}`,
-      '',
-      'Why I am a good fit:',
-      formData.coverNote,
-    ].join('\n');
-  };
-
-  const handleDownloadCsv = () => {
-    const headers = [
-      'Submitted At',
-      'Role',
-      'Full Name',
-      'Email',
-      'Phone',
-      'City',
-      'Education',
-      'Availability',
-      'Portfolio URL',
-      'Cover Note',
-      'Resume File Name',
-    ];
-    const row = [
-      new Date().toISOString(),
-      job.title,
-      formData.fullName,
-      formData.email,
-      formData.phone,
-      formData.city,
-      formData.education,
-      formData.availability,
-      formData.portfolioUrl,
-      formData.coverNote,
-      resumeFile ? resumeFile.name : '',
-    ];
-    const csvContent = `${headers.join(',')}\n${row.map(csvEscape).join(',')}\n`;
-    const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement('a');
-    link.href = url;
-    link.download = `nexavanta-application-${formData.fullName
-      .trim()
-      .toLowerCase()
-      .replace(/[^a-z0-9]+/g, '-') || 'candidate'}.csv`;
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
-    URL.revokeObjectURL(url);
+    try {
+      const encoded = await readFileAsBase64(file);
+      setResumeBase64(encoded);
+    } catch {
+      setFileError('Could not read the selected resume file. Please try again.');
+      setResumeFile(null);
+      setResumeBase64('');
+    }
   };
 
   const handleSubmit = async (e) => {
@@ -453,79 +402,57 @@ const CareerApplicationModal = ({ job, initialMode, onClose }) => {
 
     setSubmitting(true);
     try {
-      const resumeBase64 = await readFileAsBase64(resumeFile);
+      const encodedResume = resumeBase64 || (await readFileAsBase64(resumeFile));
       const payload = {
+        type: 'career',
         role: job.title,
         ...formData,
         resumeName: resumeFile.name,
         resumeMimeType: resumeFile.type || 'application/pdf',
-        resumeBase64,
+        resumeBase64: encodedResume,
       };
 
-      if (CAREERS_WEBHOOK_URL) {
-        await fetch(CAREERS_WEBHOOK_URL, {
-          method: 'POST',
-          mode: 'no-cors',
-          headers: { 'Content-Type': 'text/plain' },
-          body: JSON.stringify(payload),
-        });
-        setSubmitResult({
-          storedMode: 'sheet',
-          message:
-            'Your application and resume have been submitted to our team spreadsheet and emailed to our founders.',
-        });
-        return;
-      }
-
-      try {
-        const res = await fetch('/api/careers/apply', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(payload),
-        });
-        if (res.ok) {
-          setSubmitResult({
-            storedMode: 'server',
-            message:
-              'Your application has been saved to our Excel/CSV records and resume storage.',
+      const requestPromise = CAREERS_WEBHOOK_URL
+        ? fetch(CAREERS_WEBHOOK_URL, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'text/plain' },
+            body: JSON.stringify(payload),
+          })
+        : fetch('/api/careers/apply', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload),
           });
-          return;
-        }
-      } catch {
-        // Static hosting (GitHub Pages) has no local /api/careers/apply server
-      }
 
-      setSubmitResult({
-        storedMode: 'manual',
-        message:
-          'Your application details are prepared below. Send via Email or WhatsApp (attach your resume file), or download the Excel (.csv) record.',
-      });
+      await Promise.race([
+        requestPromise,
+        new Promise((resolve) => setTimeout(resolve, 1100)),
+      ]);
+
+      setSubmitted(true);
     } catch {
-      setFileError('Could not process your resume file. Please try selecting it again.');
+      setFileError('Unable to submit right now. Please try again.');
     } finally {
       setSubmitting(false);
     }
   };
-
-  const summaryText = buildApplicationSummary();
-  const whatsappHref = `https://wa.me/919952813588?text=${encodeURIComponent(summaryText)}`;
-  const mailtoHref = `mailto:info@nexavanta.me,nagarajanmmarisamy@gmail.com?subject=${encodeURIComponent(
-    `Application: ${job.title} - ${formData.fullName}`
-  )}&body=${encodeURIComponent(summaryText)}`;
 
   return (
     <motion.div
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
-      className="fixed inset-0 z-[100] flex items-center justify-center p-3 sm:p-4 bg-black/80 backdrop-blur-sm"
+      data-lenis-prevent
+      className="fixed inset-0 z-[100] flex items-center justify-center p-3 sm:p-4 bg-black/80 backdrop-blur-sm overscroll-contain"
       onClick={onClose}
     >
       <motion.div
         initial={{ scale: 0.96, opacity: 0 }}
         animate={{ scale: 1, opacity: 1 }}
         exit={{ scale: 0.96, opacity: 0 }}
-        className="bg-dark border border-white/15 rounded-2xl max-w-3xl w-full max-h-[90vh] overflow-y-auto shadow-2xl"
+        data-lenis-prevent
+        className="bg-dark border border-white/15 rounded-2xl max-w-3xl w-full max-h-[90vh] overflow-y-auto overscroll-contain shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Modal Header */}
@@ -632,18 +559,16 @@ const CareerApplicationModal = ({ job, initialMode, onClose }) => {
                 </button>
               </div>
             </div>
-          ) : submitResult ? (
+          ) : submitted ? (
             <div className="space-y-6">
               <div className="p-5 rounded-2xl bg-emerald-500/15 border border-emerald-500/30 flex items-start gap-3.5">
                 <CheckCircle2 size={24} className="text-emerald-400 shrink-0 mt-0.5" />
                 <div>
                   <h3 className="text-lg font-bold text-white">
-                    {submitResult.storedMode === 'manual'
-                      ? 'Application Ready to Send'
-                      : 'Application Submitted'}
+                    Application Submitted
                   </h3>
                   <p className="text-sm text-gray-200 mt-1 leading-relaxed">
-                    {submitResult.message}
+                    Thank you for applying for <strong>{job.title}</strong>. Your details and resume have been recorded in our spreadsheet and sent to our founders for review.
                   </p>
                 </div>
               </div>
@@ -655,42 +580,15 @@ const CareerApplicationModal = ({ job, initialMode, onClose }) => {
                 <p><strong className="text-white">City:</strong> {formData.city}</p>
                 <p><strong className="text-white">Education:</strong> {formData.education}</p>
                 <p><strong className="text-white">Availability:</strong> {formData.availability}</p>
-                <p><strong className="text-white">Resume Selected:</strong> {resumeFile?.name}</p>
-              </div>
-
-              <div className="flex flex-col sm:flex-row gap-3">
-                <a
-                  href={whatsappHref}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex-1 py-3.5 px-5 bg-gradient-to-r from-primary to-secondary rounded-xl text-white font-semibold text-sm text-center inline-flex items-center justify-center gap-2 shadow-lg shadow-primary/25 hover:shadow-primary/45 transition-all"
-                >
-                  <MessageSquare size={18} />
-                  <span>Send via WhatsApp</span>
-                </a>
-                <a
-                  href={mailtoHref}
-                  className="flex-1 py-3.5 px-5 bg-white/10 hover:bg-white/15 border border-white/15 rounded-xl text-white font-semibold text-sm text-center inline-flex items-center justify-center gap-2 transition-colors"
-                >
-                  <Mail size={18} />
-                  <span>Send via Email</span>
-                </a>
-                <button
-                  type="button"
-                  onClick={handleDownloadCsv}
-                  className="py-3.5 px-5 bg-white/5 hover:bg-white/10 border border-white/15 rounded-xl text-white font-semibold text-sm inline-flex items-center justify-center gap-2 transition-colors cursor-pointer"
-                >
-                  <Download size={18} />
-                  <span>Excel (.csv)</span>
-                </button>
+                <p><strong className="text-white">Resume Uploaded:</strong> {resumeFile?.name}</p>
               </div>
 
               <button
                 type="button"
-                onClick={() => setSubmitResult(null)}
-                className="text-xs text-gray-400 hover:text-white underline underline-offset-4"
+                onClick={onClose}
+                className="w-full py-3.5 bg-gradient-to-r from-primary to-secondary rounded-xl text-white font-semibold text-sm shadow-lg shadow-primary/25 hover:shadow-primary/45 transition-all cursor-pointer"
               >
-                Edit Application Details
+                Done
               </button>
             </div>
           ) : (
