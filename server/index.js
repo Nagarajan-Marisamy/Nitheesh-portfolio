@@ -2,6 +2,8 @@ import express from 'express';
 import cors from 'cors';
 import bodyParser from 'body-parser';
 import dotenv from 'dotenv';
+import fs from 'node:fs';
+import path from 'node:path';
 
 dotenv.config();
 
@@ -10,7 +12,7 @@ const PORT = process.env.PORT || 5000;
 
 // Middleware
 app.use(cors());
-app.use(bodyParser.json());
+app.use(bodyParser.json({ limit: '10mb' }));
 
 // Routes
 app.get('/api/health', (req, res) => {
@@ -25,6 +27,89 @@ app.post('/api/contact', (req, res) => {
   
   // Simulate success
   res.status(200).json({ success: true, message: 'Message sent successfully!' });
+});
+
+const csvEscape = (value) => {
+  const str = String(value ?? '').replace(/\r?\n/g, ' ');
+  return `"${str.replace(/"/g, '""')}"`;
+};
+
+app.post('/api/careers/apply', (req, res) => {
+  try {
+    const {
+      role = 'Product Management Intern',
+      fullName = '',
+      email = '',
+      phone = '',
+      city = '',
+      education = '',
+      availability = '',
+      portfolioUrl = '',
+      coverNote = '',
+      resumeName = '',
+      resumeBase64 = '',
+    } = req.body || {};
+
+    if (!fullName || !email || !phone) {
+      return res.status(400).json({ success: false, message: 'Name, email, and phone are required.' });
+    }
+
+    const serverDir = path.resolve('server');
+    const resumesDir = path.join(serverDir, 'resumes');
+    const csvPath = path.join(serverDir, 'internship-applications.csv');
+
+    fs.mkdirSync(resumesDir, { recursive: true });
+
+    let savedResumePath = '';
+    if (resumeBase64 && resumeName) {
+      const safeName = `${Date.now()}_${path.basename(resumeName).replace(/[^a-zA-Z0-9._-]/g, '_')}`;
+      savedResumePath = path.join(resumesDir, safeName);
+      fs.writeFileSync(savedResumePath, Buffer.from(resumeBase64, 'base64'));
+    }
+
+    if (!fs.existsSync(csvPath)) {
+      const header = [
+        'Submitted At',
+        'Role',
+        'Full Name',
+        'Email',
+        'Phone',
+        'City',
+        'Education',
+        'Availability',
+        'Portfolio URL',
+        'Cover Note',
+        'Resume File',
+      ].join(',') + '\n';
+      fs.writeFileSync(csvPath, header, 'utf8');
+    }
+
+    const row = [
+      new Date().toISOString(),
+      role,
+      fullName,
+      email,
+      phone,
+      city,
+      education,
+      availability,
+      portfolioUrl,
+      coverNote,
+      savedResumePath ? path.basename(savedResumePath) : resumeName,
+    ]
+      .map(csvEscape)
+      .join(',') + '\n';
+
+    fs.appendFileSync(csvPath, row, 'utf8');
+
+    return res.status(200).json({
+      success: true,
+      message: 'Application stored in internship-applications.csv',
+    });
+  } catch (err) {
+    console.error('Failed to store internship application:', err);
+    return res.status(500).json({ success: false, message: 'Failed to store application.' });
+  }
 });
 
 // Mock Data Routes

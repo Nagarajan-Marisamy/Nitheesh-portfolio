@@ -21,12 +21,11 @@ const founders = [
 ];
 
 const Team = () => (
-  <section id="team" className="py-20 relative overflow-hidden">
+  <section id="team" className="pt-28 pb-20 min-h-[calc(100vh-80px)] relative overflow-hidden">
     <div className="max-w-4xl mx-auto px-6 relative z-10">
       <motion.div
         initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
+        animate={{ opacity: 1, y: 0 }}
         className="text-center mb-16"
       >
         <h2 className="text-4xl md:text-5xl font-bold font-heading mb-4">
@@ -40,8 +39,7 @@ const Team = () => (
           <motion.div
             key={person.name}
             initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
+            animate={{ opacity: 1, y: 0 }}
             className="p-8 rounded-2xl bg-white/[0.03] border border-white/10 backdrop-blur-md text-center hover:border-primary/30 transition-colors"
           >
             <div className="w-20 h-20 mx-auto mb-4 rounded-full bg-gradient-to-br from-primary to-secondary flex items-center justify-center text-2xl font-bold">

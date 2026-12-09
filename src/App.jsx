@@ -1,4 +1,5 @@
 import React, { useEffect } from 'react';
+import { Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import Lenis from 'lenis';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
@@ -6,11 +7,21 @@ import About from './components/About';
 import Team from './components/Team';
 import Services from './components/Services';
 import Projects from './components/Projects';
+import Careers from './components/Careers';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
 import SkyBackground from './components/VFX/SkyBackground';
 import ScrollProgress from './components/VFX/ScrollProgress';
 
+const ScrollToTop = () => {
+  const { pathname } = useLocation();
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
+
+  return null;
+};
 
 function App() {
   useEffect(() => {
@@ -40,23 +51,23 @@ function App() {
   }, []);
 
   return (
-    <div className="relative min-h-screen text-white selection:bg-primary/30 selection:text-white">
+    <div className="relative min-h-screen flex flex-col text-white selection:bg-primary/30 selection:text-white">
+      <ScrollToTop />
       <ScrollProgress />
       <SkyBackground />
       <Navbar />
-      
-      <main>
-        <Hero />
-        
-        <About />
-        
-        <Team />
-        
-        <Services />
 
-        <Projects />
-
-        <Contact />
+      <main className="flex-1">
+        <Routes>
+          <Route path="/" element={<Hero />} />
+          <Route path="/about" element={<About />} />
+          <Route path="/team" element={<Team />} />
+          <Route path="/services" element={<Services />} />
+          <Route path="/projects" element={<Projects />} />
+          <Route path="/careers" element={<Careers />} />
+          <Route path="/contact" element={<Contact />} />
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Routes>
       </main>
 
       <Footer />

@@ -1,7 +1,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 
-import { Layout, Smartphone, Video, Film, Camera, Zap, Search, Cloud } from 'lucide-react';
+import { Layout, Smartphone, Camera, Search, Cloud } from 'lucide-react';
 
 
 
@@ -21,21 +21,6 @@ const Services = () => {
       title: "App Development",
       description: "Engineering intuitive, cross-platform mobile experiences, utilizing React Native to build robust applications that provide seamless user interactions across Android and iOS ecosystems.",
       icon: <Smartphone className="w-8 h-8 text-secondary" />
-    },
-    {
-      title: "Content Creation",
-      description: "Producing high-impact technical content that resonates with audiences. Specialized in breaking down complex concepts into engaging, digestible media formats for diverse platforms.",
-      icon: <Video className="w-8 h-8 text-accent" />
-    },
-    {
-      title: "Video Editing",
-      description: "Transforming raw footage into cinematic narratives. Expert in color grading, sound design, and pacing to create visually stunning stories that captivate viewers and enhance brand identity.",
-      icon: <Film className="w-8 h-8 text-primary" />
-    },
-    {
-      title: "VFX & Animations",
-      description: "Designing immersive visual experiences. Leveraging 3D tools and motion graphics to add depth, realism, and dynamic flair to digital interfaces and video productions.",
-      icon: <Zap className="w-8 h-8 text-secondary" />
     },
     {
       title: "Page Automation",
@@ -75,15 +60,14 @@ const Services = () => {
   };
 
   return (
-    <section id="services" className="py-20 relative overflow-hidden">
+    <section id="services" className="pt-28 pb-20 min-h-[calc(100vh-80px)] relative overflow-hidden">
 
       <div className="absolute inset-0 bg-radial-gradient from-primary/5 to-transparent blur-3xl pointer-events-none"></div>
       
       <div className="max-w-7xl mx-auto px-6">
         <motion.div 
           initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
+          animate={{ opacity: 1, y: 0 }}
           className="text-center mb-16"
         >
           <h2 className="text-4xl md:text-5xl font-bold font-heading mb-4">
@@ -97,8 +81,7 @@ const Services = () => {
         <motion.div 
           variants={containerVariants}
           initial="hidden"
-          whileInView="show"
-          viewport={{ once: true, margin: "-100px" }}
+          animate="show"
           className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
         >
           {servicesData.map((service, index) => (
