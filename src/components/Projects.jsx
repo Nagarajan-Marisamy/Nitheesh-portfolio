@@ -37,7 +37,7 @@ const Projects = () => {
       id: 4,
       title: "I CUBE Engineering LLP",
       category: "Industrial & Engineering",
-      image: "./icube.png",
+      image: "./icube.png?v=2",
       description:
         "Website for an engineering company in Erode that does component sourcing, gearbox services and design.",
       liveUrl: "https://www.icubeengg.com",
