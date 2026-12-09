@@ -1,4 +1,5 @@
 import React, { Suspense } from 'react';
+import { Link } from 'react-router-dom';
 import { Canvas } from '@react-three/fiber';
 import { Environment, Float } from '@react-three/drei';
 import { motion } from 'framer-motion';
@@ -84,30 +85,28 @@ const Hero = () => {
           transition={{ duration: 0.8, delay: 0.6 }}
           className="flex flex-col sm:flex-row gap-4 md:gap-6 justify-center items-center w-full max-w-md mx-auto sm:max-w-none"
         >
-          <a
-            href="#contact"
+          <Link
+            to="/contact"
             className="group relative w-full sm:w-auto px-8 py-4 bg-white/10 text-white rounded-full font-bold overflow-hidden transition-all hover:scale-105 hover:shadow-[0_0_20px_rgba(66,153,225,0.5)] border border-white/10 backdrop-blur-md text-center"
           >
              <span className="absolute inset-0 w-full h-full bg-gradient-to-r from-cyan-500 to-blue-600 opacity-20 group-hover:opacity-40 transition-opacity"></span>
              <span className="relative flex items-center justify-center gap-2">
                Start a Project <ArrowRight size={20} className="group-hover:translate-x-1 transition-transform" />
              </span>
-          </a>
+          </Link>
         </motion.div>
       </div>
 
-      {/* Scroll Indicator */}
+      {/* Next Page Indicator */}
       <motion.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 1, y: [0, 10, 0] }}
         transition={{ delay: 2, duration: 2, repeat: Infinity }}
-        className="absolute bottom-10 left-1/2 -translate-x-1/2 text-gray-400 z-20 cursor-pointer hidden md:block" // Hidden on small mobile to give more space
-        onClick={() => {
-          const el = document.getElementById('about');
-          if (el) el.scrollIntoView({ behavior: 'smooth' });
-        }}
+        className="absolute bottom-10 left-1/2 -translate-x-1/2 text-gray-400 z-20 cursor-pointer hidden md:block"
       >
-        <ChevronDown size={32} />
+        <Link to="/about" aria-label="Go to About Us page">
+          <ChevronDown size={32} />
+        </Link>
       </motion.div>
     </section>
   );

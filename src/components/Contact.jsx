@@ -47,15 +47,14 @@ const Contact = () => {
   };
 
   return (
-    <section id="contact" className="py-20 relative flex items-center justify-center min-h-screen">
+    <section id="contact" className="pt-28 pb-20 relative flex items-center justify-center min-h-screen">
       {/* Background Glow */}
       <div className="absolute inset-0 bg-radial-gradient from-secondary/5 to-transparent blur-3xl pointer-events-none"></div>
 
       <div className="max-w-4xl w-full mx-auto px-6 relative z-10">
         <motion.div
            initial={{ opacity: 0, scale: 0.95 }}
-           whileInView={{ opacity: 1, scale: 1 }}
-           viewport={{ once: true }}
+           animate={{ opacity: 1, scale: 1 }}
            transition={{ duration: 0.6 }}
            className="bg-white/5 backdrop-blur-xl border border-white/10 rounded-3xl p-6 md:p-12 shadow-2xl overflow-hidden relative"
         >
@@ -153,9 +152,6 @@ const Contact = () => {
                                 <option value="Web Development" className="bg-dark">Web Development</option>
                                 <option value="App Development" className="bg-dark">App Development</option>
                                 <option value="UI/UX Design" className="bg-dark">UI/UX Design</option>
-                                <option value="VFX & Animations" className="bg-dark">VFX & Animations</option>
-                                <option value="Content Creation" className="bg-dark">Content Creation</option>
-                                <option value="Video Editing" className="bg-dark">Video Editing</option>
                                 <option value="SEO Optimization" className="bg-dark">SEO Optimization</option>
                                 <option value="Cloud Architecture" className="bg-dark">Cloud Architecture</option>
                                 <option value="Page Automation" className="bg-dark">Page Automation</option>

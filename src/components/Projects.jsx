@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ExternalLink, Eye, X, ArrowRight } from 'lucide-react';
 
@@ -10,7 +11,7 @@ const Projects = () => {
       id: 1,
       title: "Cloudwalks Home Stay",
       category: "Hospitality Website",
-      image: "/cloudwalks.png",
+      image: "./cloudwalks.png",
       description:
         "Website for a homestay in Kodaikanal, with rooms, gallery, blog and WhatsApp booking requests.",
       liveUrl: "https://www.cloudwalks.in",
@@ -19,7 +20,7 @@ const Projects = () => {
       id: 2,
       title: "VVYAS Dental & Cosmetic Clinic",
       category: "Healthcare Website",
-      image: "/vvyas.png",
+      image: "./vvyas.png",
       description:
         "Website for a dental clinic in Kodaikanal, with treatments, clinic tour, blog and appointment booking.",
       liveUrl: "https://www.vvyashealthcare.com",
@@ -28,7 +29,7 @@ const Projects = () => {
       id: 3,
       title: "Selfie Smiles Vidula Dental Clinic",
       category: "Healthcare Website",
-      image: "/selfiesmiles.png",
+      image: "./selfiesmiles.png",
       description: "Website for a dental clinic.",
       liveUrl: "https://www.selfiesmilesviduladental.in/",
     },
@@ -36,7 +37,7 @@ const Projects = () => {
       id: 4,
       title: "I CUBE Engineering LLP",
       category: "Industrial & Engineering",
-      image: "/icube.png",
+      image: "./icube.png",
       description:
         "Website for an engineering company in Erode that does component sourcing, gearbox services and design.",
       liveUrl: "https://www.icubeengg.com",
@@ -59,14 +60,13 @@ const Projects = () => {
   };
 
   return (
-    <section id="projects" className="py-20 relative overflow-hidden">
+    <section id="projects" className="pt-28 pb-20 min-h-[calc(100vh-80px)] relative overflow-hidden">
       <div className="absolute inset-0 bg-radial-gradient from-primary/5 to-transparent blur-3xl pointer-events-none"></div>
 
       <div className="max-w-7xl mx-auto px-6">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
+          animate={{ opacity: 1, y: 0 }}
           className="text-center mb-16"
         >
           <h2 className="text-4xl md:text-5xl font-bold font-heading mb-4">
@@ -80,8 +80,7 @@ const Projects = () => {
         <motion.div
           variants={containerVariants}
           initial="hidden"
-          whileInView="show"
-          viewport={{ once: true, margin: "-100px" }}
+          animate="show"
           className="grid grid-cols-1 md:grid-cols-2 gap-8"
         >
           {projects.map((project) => (
@@ -97,16 +96,15 @@ const Projects = () => {
         {/* CTA */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
+          animate={{ opacity: 1, y: 0 }}
           className="text-center mt-16"
         >
-          <a
-            href="#contact"
+          <Link
+            to="/contact"
             className="inline-flex items-center gap-2 px-8 py-4 bg-gradient-to-r from-primary to-secondary rounded-full text-white font-bold shadow-lg shadow-primary/25 hover:shadow-primary/50 hover:scale-105 transition-all"
           >
             Start Your Project <ArrowRight size={20} />
-          </a>
+          </Link>
         </motion.div>
       </div>
 
