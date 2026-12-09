@@ -10,7 +10,10 @@ const Footer = () => {
             Nexavanta <span className="text-primary">Tech Solutions</span>
           </h3>
           <p className="text-gray-400 mt-2 text-sm">
-            Coimbatore &bull; Building digital experiences that matter.
+            Coimbatore &bull;{' '}
+            <a href="mailto:info@nexavanta.me" className="hover:text-white transition-colors">
+              info@nexavanta.me
+            </a>
           </p>
         </div>
 
@@ -18,7 +21,7 @@ const Footer = () => {
           <SocialLink href="https://github.com/NitheeshP19" icon={<Github size={20} />} label="GitHub" />
           <SocialLink href="https://www.linkedin.com/company/nexavanta-tech-solutions" icon={<Linkedin size={20} />} label="LinkedIn" />
           <SocialLink href="https://instagram.com" icon={<Instagram size={20} />} label="Instagram" />
-          <SocialLink href="mailto:nitheeshengineer@gmail.com" icon={<Mail size={20} />} label="Email" />
+          <SocialLink href="mailto:info@nexavanta.me" icon={<Mail size={20} />} label="Email" />
         </div>
 
         <div className="text-gray-500 text-sm">

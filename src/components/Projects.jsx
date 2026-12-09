@@ -151,36 +151,32 @@ const ProjectCard = ({ project, variants, onSelect }) => {
         className="flex-1 flex flex-col relative z-10"
       >
         {/* Card Header: Screenshot from public/ if present, otherwise simple name card */}
-        <div className="relative h-48 overflow-hidden bg-gradient-to-br from-primary/20 via-dark to-secondary/20 flex items-center justify-center p-6">
+        <div className="relative aspect-[16/10] w-full overflow-hidden bg-gradient-to-br from-primary/20 via-dark to-secondary/20 flex items-center justify-center">
           {showImage ? (
             <>
               <img
                 src={project.image}
                 alt={project.title}
                 onError={() => setImageFailed(true)}
-                className="absolute inset-0 w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-500"
+                className="w-full h-full object-cover object-top transform group-hover:scale-[1.03] transition-transform duration-500"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-dark via-dark/40 to-transparent"></div>
+              <div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-dark/70 to-transparent pointer-events-none"></div>
             </>
           ) : (
-            <span className="text-xl md:text-2xl font-bold font-heading text-white text-center group-hover:text-gradient transition-all">
+            <span className="text-xl md:text-2xl font-bold font-heading text-white text-center px-6 group-hover:text-gradient transition-all">
               {project.title}
             </span>
-          )}
-
-          {/* Category Badge */}
-          {project.category && (
-            <div className="absolute top-4 left-4">
-              <span className="px-3 py-1 rounded-full bg-primary/80 text-white text-xs font-medium backdrop-blur-sm">
-                {project.category}
-              </span>
-            </div>
           )}
         </div>
 
         {/* Content */}
         <div className="p-6 flex-1 flex flex-col justify-between">
           <div>
+            {project.category && (
+              <span className="inline-block mb-3 px-3 py-1 rounded-full bg-primary/20 border border-primary/30 text-primary text-xs font-medium">
+                {project.category}
+              </span>
+            )}
             <h3 className="text-xl font-bold text-white mb-2 group-hover:text-gradient transition-all">
               {project.title}
             </h3>
@@ -221,19 +217,19 @@ const ProjectModal = ({ project, onClose }) => {
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
-        <div className="relative h-56 bg-gradient-to-br from-primary/20 via-dark to-secondary/20 flex items-center justify-center p-6">
+        <div className="relative aspect-[16/10] w-full overflow-hidden bg-gradient-to-br from-primary/20 via-dark to-secondary/20 flex items-center justify-center">
           {showImage ? (
             <>
               <img
                 src={project.image}
                 alt={project.title}
                 onError={() => setImageFailed(true)}
-                className="absolute inset-0 w-full h-full object-cover"
+                className="w-full h-full object-cover object-top"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-dark to-transparent"></div>
+              <div className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-dark to-transparent pointer-events-none"></div>
             </>
           ) : (
-            <span className="text-2xl md:text-3xl font-bold font-heading text-white text-center">
+            <span className="text-2xl md:text-3xl font-bold font-heading text-white text-center px-6">
               {project.title}
             </span>
           )}

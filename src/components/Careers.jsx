@@ -16,7 +16,11 @@ import {
   Download,
 } from 'lucide-react';
 
-const CAREERS_WEBHOOK_URL = import.meta.env.VITE_CAREERS_WEBHOOK_URL || '';
+const DEFAULT_WEBHOOK_URL =
+  'https://script.google.com/macros/s/AKfycbyRBTsnsh6dNjwdZ0fAsJq_NO977dEvQRD2DCZghms857WMhSvR1MGfewGdF74Jjgtd/exec';
+
+const CAREERS_WEBHOOK_URL =
+  import.meta.env.VITE_CAREERS_WEBHOOK_URL || DEFAULT_WEBHOOK_URL;
 
 const jobOpenings = [
   {
@@ -505,7 +509,7 @@ const CareerApplicationModal = ({ job, initialMode, onClose }) => {
 
   const summaryText = buildApplicationSummary();
   const whatsappHref = `https://wa.me/919952813588?text=${encodeURIComponent(summaryText)}`;
-  const mailtoHref = `mailto:nitheeshengineer@gmail.com,nagarajanmmarisamy@gmail.com?subject=${encodeURIComponent(
+  const mailtoHref = `mailto:info@nexavanta.me,nagarajanmmarisamy@gmail.com?subject=${encodeURIComponent(
     `Application: ${job.title} - ${formData.fullName}`
   )}&body=${encodeURIComponent(summaryText)}`;
 

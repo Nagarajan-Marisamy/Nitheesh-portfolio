@@ -7,14 +7,13 @@ const founders = [
     name: 'Nitheesh P',
     initials: 'NP',
     role: 'Founder',
-    bio: 'Full stack development, VFX and design.',
     github: 'https://github.com/NitheeshP19',
+    linkedin: 'https://www.linkedin.com/in/nitheesh-p-85ab85370/',
   },
   {
     name: 'Nagarajan M',
     initials: 'NM',
     role: 'Co-Founder',
-    bio: 'Full stack development, embedded systems and cybersecurity.',
     github: 'https://github.com/Nagarajan-Marisamy',
     linkedin: 'https://linkedin.com/in/naga-rajan-m',
   },
@@ -46,14 +45,13 @@ const Team = () => (
               {person.initials}
             </div>
             <h3 className="text-xl font-bold font-heading text-white">{person.name}</h3>
-            <p className="text-primary font-medium mb-3">{person.role}</p>
-            <p className="text-gray-400 text-sm mb-5">{person.bio}</p>
+            <p className="text-primary font-medium mb-5">{person.role}</p>
             <div className="flex justify-center gap-4">
-              <a href={person.github} target="_blank" rel="noopener noreferrer" aria-label={`${person.name} on GitHub`} className="text-gray-400 hover:text-white">
+              <a href={person.github} target="_blank" rel="noopener noreferrer" aria-label={`${person.name} on GitHub`} className="text-gray-400 hover:text-white transition-colors">
                 <Github size={20} />
               </a>
               {person.linkedin && (
-                <a href={person.linkedin} target="_blank" rel="noopener noreferrer" aria-label={`${person.name} on LinkedIn`} className="text-gray-400 hover:text-white">
+                <a href={person.linkedin} target="_blank" rel="noopener noreferrer" aria-label={`${person.name} on LinkedIn`} className="text-gray-400 hover:text-white transition-colors">
                   <Linkedin size={20} />
                 </a>
               )}
