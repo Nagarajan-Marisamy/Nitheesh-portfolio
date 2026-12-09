@@ -8,10 +8,8 @@ import {
   Send,
   Github,
   Linkedin,
-  Instagram,
   CheckCircle2,
   AlertCircle,
-  Download,
 } from 'lucide-react';
 
 const DEFAULT_WEBHOOK_URL =
@@ -21,11 +19,6 @@ const CONTACT_WEBHOOK_URL =
   import.meta.env.VITE_CONTACT_WEBHOOK_URL ||
   import.meta.env.VITE_CAREERS_WEBHOOK_URL ||
   DEFAULT_WEBHOOK_URL;
-
-const csvEscape = (value) => {
-  const str = String(value ?? '').replace(/\r?\n/g, ' ');
-  return `"${str.replace(/"/g, '""')}"`;
-};
 
 const Contact = () => {
   const location = useLocation();
@@ -38,36 +31,10 @@ const Contact = () => {
     message: '',
   });
   const [status, setStatus] = useState({ state: 'idle', message: '' });
-  const [lastSubmitted, setLastSubmitted] = useState(null);
 
   const handleChange = (e) => {
     const { name, value } = e.target;
     setFormData((prev) => ({ ...prev, [name]: value }));
-  };
-
-  const handleDownloadCsv = (entry) => {
-    if (!entry) return;
-    const headers = ['Submitted At', 'Name', 'Email', 'Service', 'Message'];
-    const row = [
-      entry.submittedAt,
-      entry.name,
-      entry.email,
-      entry.service || 'General Inquiry',
-      entry.message,
-    ];
-    const csvContent = `${headers.join(',')}\n${row.map(csvEscape).join(',')}\n`;
-    const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement('a');
-    link.href = url;
-    link.download = `nexavanta-contact-${entry.name
-      .trim()
-      .toLowerCase()
-      .replace(/[^a-z0-9]+/g, '-') || 'inquiry'}.csv`;
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
-    URL.revokeObjectURL(url);
   };
 
   const handleSubmit = async (e) => {
@@ -79,61 +46,41 @@ const Contact = () => {
       submittedAt: new Date().toISOString(),
     };
 
-    const messageText = `Hi Nexavanta,\n\nName: ${formData.name}\nEmail: ${formData.email}\nService: ${formData.service || 'General Inquiry'}\n\nMessage:\n${formData.message}`;
-    const whatsappUrl = `https://wa.me/919952813588?text=${encodeURIComponent(messageText)}`;
-
     try {
-      let storedToSheet = false;
-      if (CONTACT_WEBHOOK_URL) {
-        await fetch(CONTACT_WEBHOOK_URL, {
-          method: 'POST',
-          mode: 'no-cors',
-          headers: { 'Content-Type': 'text/plain' },
-          body: JSON.stringify({
-            type: 'contact',
-            ...submittedEntry,
-          }),
-        });
-        storedToSheet = true;
-      } else {
-        // Attempt to store in local server/contact-messages.csv if backend is running
-        const res = await fetch('/api/contact', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(submittedEntry),
-        }).catch(() => null);
-        if (res?.ok) {
-          storedToSheet = true;
-        }
-      }
+      const requestPromise = CONTACT_WEBHOOK_URL
+        ? fetch(CONTACT_WEBHOOK_URL, {
+            method: 'POST',
+            mode: 'no-cors',
+            keepalive: true,
+            headers: { 'Content-Type': 'text/plain' },
+            body: JSON.stringify({
+              type: 'contact',
+              ...submittedEntry,
+            }),
+          })
+        : fetch('/api/contact', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(submittedEntry),
+          });
 
-      setLastSubmitted(submittedEntry);
+      await Promise.race([
+        requestPromise,
+        new Promise((resolve) => setTimeout(resolve, 900)),
+      ]);
+
       setStatus({
         state: 'success',
-        message: storedToSheet
-          ? 'Message saved to our inquiry sheet and opening WhatsApp (+91 99528 13588)...'
-          : 'Opening WhatsApp to send your message to Nexavanta Tech Solutions (+91 99528 13588)...',
+        message: 'Thank you! Your message has been sent. Our team will get back to you soon.',
       });
-
-      const newWindow = window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
-      if (!newWindow || newWindow.closed || typeof newWindow.closed === 'undefined') {
-        window.location.href = whatsappUrl;
-      }
-
       setFormData({ name: '', email: '', service: '', message: '' });
     } catch {
-      setLastSubmitted(submittedEntry);
-      window.location.href = whatsappUrl;
+      setStatus({
+        state: 'error',
+        message: 'Unable to send your message right now. Please try again or email info@nexavanta.me.',
+      });
     }
   };
-
-  const emailInquiryHref = lastSubmitted
-    ? `mailto:info@nexavanta.me?subject=${encodeURIComponent(
-        `Project Inquiry (${lastSubmitted.service || 'General'}): ${lastSubmitted.name}`
-      )}&body=${encodeURIComponent(
-        `Name: ${lastSubmitted.name}\nEmail: ${lastSubmitted.email}\nService: ${lastSubmitted.service}\n\nMessage:\n${lastSubmitted.message}`
-      )}`
-    : 'mailto:info@nexavanta.me';
 
   return (
     <section id="contact" className="pt-28 pb-20 relative flex items-center justify-center min-h-screen">
@@ -183,7 +130,6 @@ const Contact = () => {
               <div className="flex space-x-4 mt-8">
                 <SocialIcon icon={<Github size={20} />} href="https://github.com/NitheeshP19" label="GitHub" />
                 <SocialIcon icon={<Linkedin size={20} />} href="https://www.linkedin.com/company/nexavanta-tech-solutions" label="LinkedIn" />
-                <SocialIcon icon={<Instagram size={20} />} href="https://instagram.com" label="Instagram" />
               </div>
             </div>
 
@@ -194,31 +140,10 @@ const Contact = () => {
                     initial={{ opacity: 0, y: -10 }}
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0 }}
-                    className="p-4 rounded-xl bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 text-sm space-y-3"
+                    className="p-4 rounded-xl bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 text-sm flex items-start gap-3"
                   >
-                    <div className="flex items-start gap-3">
-                      <CheckCircle2 size={20} className="shrink-0 text-emerald-400 mt-0.5" />
-                      <span>{status.message}</span>
-                    </div>
-                    {lastSubmitted && (
-                      <div className="flex flex-wrap gap-2 pt-1">
-                        <button
-                          type="button"
-                          onClick={() => handleDownloadCsv(lastSubmitted)}
-                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white text-xs font-medium transition-colors cursor-pointer"
-                        >
-                          <Download size={14} />
-                          <span>Download Excel (.csv)</span>
-                        </button>
-                        <a
-                          href={emailInquiryHref}
-                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white text-xs font-medium transition-colors"
-                        >
-                          <Mail size={14} />
-                          <span>Send via Email</span>
-                        </a>
-                      </div>
-                    )}
+                    <CheckCircle2 size={20} className="shrink-0 text-emerald-400 mt-0.5" />
+                    <span>{status.message}</span>
                   </motion.div>
                 )}
                 {status.state === 'error' && (

@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ExternalLink, Eye, X, ArrowRight } from 'lucide-react';
@@ -70,7 +70,7 @@ const Projects = () => {
           className="text-center mb-16"
         >
           <h2 className="text-4xl md:text-5xl font-bold font-heading mb-4">
-            Our <span className="text-gradient">Projects</span>
+            Our <span className="text-gradient">Clients</span>
           </h2>
           <p className="text-gray-400 max-w-2xl mx-auto">
             A showcase of our websites and digital solutions built for clients across industries.
@@ -201,19 +201,37 @@ const ProjectModal = ({ project, onClose }) => {
   const [imageFailed, setImageFailed] = useState(false);
   const showImage = Boolean(project.image) && !imageFailed;
 
+  useEffect(() => {
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
+    const handleKeyDown = (event) => {
+      if (event.key === 'Escape') {
+        onClose();
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [onClose]);
+
   return (
     <motion.div
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
-      className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm"
+      data-lenis-prevent
+      className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm overscroll-contain"
       onClick={onClose}
     >
       <motion.div
         initial={{ scale: 0.9, opacity: 0 }}
         animate={{ scale: 1, opacity: 1 }}
         exit={{ scale: 0.9, opacity: 0 }}
-        className="bg-dark/95 border border-white/10 rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto backdrop-blur-xl"
+        data-lenis-prevent
+        className="bg-dark/95 border border-white/10 rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto overscroll-contain backdrop-blur-xl"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}

@@ -1,5 +1,5 @@
 import React from 'react';
-import { Github, Linkedin, Mail, Instagram } from 'lucide-react';
+import { Github, Linkedin, Mail } from 'lucide-react';
 
 const Footer = () => {
   return (
@@ -20,7 +20,6 @@ const Footer = () => {
         <div className="flex space-x-6">
           <SocialLink href="https://github.com/NitheeshP19" icon={<Github size={20} />} label="GitHub" />
           <SocialLink href="https://www.linkedin.com/company/nexavanta-tech-solutions" icon={<Linkedin size={20} />} label="LinkedIn" />
-          <SocialLink href="https://instagram.com" icon={<Instagram size={20} />} label="Instagram" />
           <SocialLink href="mailto:info@nexavanta.me" icon={<Mail size={20} />} label="Email" />
         </div>
 

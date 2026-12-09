@@ -34,7 +34,7 @@ const Navbar = () => {
     { name: 'About', to: '/about' },
     { name: 'Team', to: '/team' },
     { name: 'Services', to: '/services' },
-    { name: 'Projects', to: '/projects' },
+    { name: 'Clients', to: '/clients' },
     { name: 'Careers', to: '/careers' },
     { name: 'Contact', to: '/contact' },
   ];
