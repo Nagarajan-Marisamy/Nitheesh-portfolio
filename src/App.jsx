@@ -7,6 +7,7 @@ import About from './components/About';
 import Team from './components/Team';
 import Services from './components/Services';
 import Projects from './components/Projects';
+import Enamalio from './components/Enamalio';
 import Careers from './components/Careers';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
@@ -63,8 +64,9 @@ function App() {
           <Route path="/about" element={<About />} />
           <Route path="/team" element={<Team />} />
           <Route path="/services" element={<Services />} />
-          <Route path="/clients" element={<Projects />} />
+          <Route path="/clients" element={<Navigate to="/projects" replace />} />
           <Route path="/projects" element={<Projects />} />
+          <Route path="/enamalio" element={<Enamalio />} />
           <Route path="/careers" element={<Careers />} />
           <Route path="/contact" element={<Contact />} />
           <Route path="*" element={<Navigate to="/" replace />} />

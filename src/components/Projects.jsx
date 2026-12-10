@@ -42,6 +42,16 @@ const Projects = () => {
         "Website for an engineering company in Erode that does component sourcing, gearbox services and design.",
       liveUrl: "https://www.icubeengg.com",
     },
+    {
+      id: 5,
+      title: "Enamalio — Dental Clinic OS",
+      category: "Healthcare SaaS",
+      image: "/enamalio/assets/enamalio-logo.png",
+      description:
+        "Offline-first dental clinic management software with patient records, FDI odontogram charting, billing, and product demo video.",
+      liveUrl: "/enamalio",
+      isInternal: true,
+    },
   ];
 
   const containerVariants = {
@@ -70,7 +80,7 @@ const Projects = () => {
           className="text-center mb-16"
         >
           <h2 className="text-4xl md:text-5xl font-bold font-heading mb-4">
-            Our <span className="text-gradient">Clients</span>
+            Recent <span className="text-gradient">Projects</span>
           </h2>
           <p className="text-gray-400 max-w-2xl mx-auto">
             A showcase of our websites and digital solutions built for clients across industries.
@@ -144,55 +154,102 @@ const ProjectCard = ({ project, variants, onSelect }) => {
         <Eye size={16} />
       </button>
 
-      <a
-        href={project.liveUrl}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="flex-1 flex flex-col relative z-10"
-      >
-        {/* Card Header: Screenshot from public/ if present, otherwise simple name card */}
-        <div className="relative aspect-[16/10] w-full overflow-hidden bg-gradient-to-br from-primary/20 via-dark to-secondary/20 flex items-center justify-center">
-          {showImage ? (
-            <>
-              <img
-                src={project.image}
-                alt={project.title}
-                onError={() => setImageFailed(true)}
-                className="w-full h-full object-cover object-top transform group-hover:scale-[1.03] transition-transform duration-500"
-              />
-              <div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-dark/70 to-transparent pointer-events-none"></div>
-            </>
-          ) : (
-            <span className="text-xl md:text-2xl font-bold font-heading text-white text-center px-6 group-hover:text-gradient transition-all">
-              {project.title}
-            </span>
-          )}
-        </div>
-
-        {/* Content */}
-        <div className="p-6 flex-1 flex flex-col justify-between">
-          <div>
-            {project.category && (
-              <span className="inline-block mb-3 px-3 py-1 rounded-full bg-primary/20 border border-primary/30 text-primary text-xs font-medium">
-                {project.category}
+      {project.isInternal ? (
+        <Link to={project.liveUrl} className="flex-1 flex flex-col relative z-10">
+          {/* Card Header: Screenshot from public/ if present, otherwise simple name card */}
+          <div className="relative aspect-[16/10] w-full overflow-hidden bg-gradient-to-br from-primary/20 via-dark to-secondary/20 flex items-center justify-center">
+            {showImage ? (
+              <>
+                <img
+                  src={project.image}
+                  alt={project.title}
+                  onError={() => setImageFailed(true)}
+                  className="w-full h-full object-cover object-top transform group-hover:scale-[1.03] transition-transform duration-500"
+                />
+                <div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-dark/70 to-transparent pointer-events-none"></div>
+              </>
+            ) : (
+              <span className="text-xl md:text-2xl font-bold font-heading text-white text-center px-6 group-hover:text-gradient transition-all">
+                {project.title}
               </span>
             )}
-            <h3 className="text-xl font-bold text-white mb-2 group-hover:text-gradient transition-all">
-              {project.title}
-            </h3>
-            {project.description && (
-              <p className="text-gray-400 text-sm mb-5 leading-relaxed">
-                {project.description}
-              </p>
+          </div>
+
+          {/* Content */}
+          <div className="p-6 flex-1 flex flex-col justify-between">
+            <div>
+              {project.category && (
+                <span className="inline-block mb-3 px-3 py-1 rounded-full bg-primary/20 border border-primary/30 text-primary text-xs font-medium">
+                  {project.category}
+                </span>
+              )}
+              <h3 className="text-xl font-bold text-white mb-2 group-hover:text-gradient transition-all">
+                {project.title}
+              </h3>
+              {project.description && (
+                <p className="text-gray-400 text-sm mb-5 leading-relaxed">
+                  {project.description}
+                </p>
+              )}
+            </div>
+
+            <div className="inline-flex items-center gap-2 text-sm font-semibold text-primary group-hover:text-accent transition-colors">
+              <span>View Project Page</span>
+              <ArrowRight size={16} />
+            </div>
+          </div>
+        </Link>
+      ) : (
+        <a
+          href={project.liveUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="flex-1 flex flex-col relative z-10"
+        >
+          {/* Card Header: Screenshot from public/ if present, otherwise simple name card */}
+          <div className="relative aspect-[16/10] w-full overflow-hidden bg-gradient-to-br from-primary/20 via-dark to-secondary/20 flex items-center justify-center">
+            {showImage ? (
+              <>
+                <img
+                  src={project.image}
+                  alt={project.title}
+                  onError={() => setImageFailed(true)}
+                  className="w-full h-full object-cover object-top transform group-hover:scale-[1.03] transition-transform duration-500"
+                />
+                <div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-dark/70 to-transparent pointer-events-none"></div>
+              </>
+            ) : (
+              <span className="text-xl md:text-2xl font-bold font-heading text-white text-center px-6 group-hover:text-gradient transition-all">
+                {project.title}
+              </span>
             )}
           </div>
 
-          <div className="inline-flex items-center gap-2 text-sm font-semibold text-primary group-hover:text-accent transition-colors">
-            <span>Visit Live Site</span>
-            <ExternalLink size={16} />
+          {/* Content */}
+          <div className="p-6 flex-1 flex flex-col justify-between">
+            <div>
+              {project.category && (
+                <span className="inline-block mb-3 px-3 py-1 rounded-full bg-primary/20 border border-primary/30 text-primary text-xs font-medium">
+                  {project.category}
+                </span>
+              )}
+              <h3 className="text-xl font-bold text-white mb-2 group-hover:text-gradient transition-all">
+                {project.title}
+              </h3>
+              {project.description && (
+                <p className="text-gray-400 text-sm mb-5 leading-relaxed">
+                  {project.description}
+                </p>
+              )}
+            </div>
+
+            <div className="inline-flex items-center gap-2 text-sm font-semibold text-primary group-hover:text-accent transition-colors">
+              <span>Visit Live Site</span>
+              <ExternalLink size={16} />
+            </div>
           </div>
-        </div>
-      </a>
+        </a>
+      )}
     </motion.div>
   );
 };
@@ -283,15 +340,26 @@ const ProjectModal = ({ project, onClose }) => {
 
           {project.liveUrl && (
             <div className="flex gap-4">
-              <a
-                href={project.liveUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex-1 py-3 px-6 bg-gradient-to-r from-primary to-secondary rounded-xl text-white font-semibold text-center hover:shadow-lg hover:shadow-primary/30 transition-all inline-flex items-center justify-center gap-2"
-              >
-                <span>Visit Live Site</span>
-                <ExternalLink size={18} />
-              </a>
+              {project.isInternal ? (
+                <Link
+                  to={project.liveUrl}
+                  onClick={onClose}
+                  className="flex-1 py-3 px-6 bg-gradient-to-r from-primary to-secondary rounded-xl text-white font-semibold text-center hover:shadow-lg hover:shadow-primary/30 transition-all inline-flex items-center justify-center gap-2"
+                >
+                  <span>View Project Page</span>
+                  <ArrowRight size={18} />
+                </Link>
+              ) : (
+                <a
+                  href={project.liveUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex-1 py-3 px-6 bg-gradient-to-r from-primary to-secondary rounded-xl text-white font-semibold text-center hover:shadow-lg hover:shadow-primary/30 transition-all inline-flex items-center justify-center gap-2"
+                >
+                  <span>Visit Live Site</span>
+                  <ExternalLink size={18} />
+                </a>
+              )}
             </div>
           )}
         </div>
