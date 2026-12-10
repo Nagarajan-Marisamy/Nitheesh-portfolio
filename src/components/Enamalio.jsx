@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { ExternalLink, Play } from 'lucide-react';
+import { ExternalLink, Play, Phone, MessageCircle } from 'lucide-react';
 import SEO from './SEO';
 
 const enamalioStructuredData = {
@@ -98,15 +98,37 @@ const Enamalio = () => {
               </p>
             </div>
 
-            <a
-              href="/enamalio/index.html"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-primary to-secondary rounded-full text-white font-semibold shadow-lg shadow-primary/25 hover:shadow-primary/50 hover:scale-105 transition-all self-start md:self-auto"
-            >
-              <span>Open Full Page</span>
-              <ExternalLink size={16} />
-            </a>
+            <div className="flex flex-wrap items-center gap-3 self-start md:self-auto">
+              <a
+                href="https://wa.me/919952813588?text=Hi%20Enamalio%2C%20I%27d%20like%20to%20start%20my%2010-day%20free%20trial."
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-primary to-secondary rounded-full text-white font-semibold shadow-lg shadow-primary/25 hover:shadow-primary/50 hover:scale-105 transition-all"
+              >
+                <MessageCircle size={16} />
+                <span>Start Free Trial</span>
+              </a>
+
+              <a
+                href="https://wa.me/919952813588?text=Hi%20Enamalio%2C%20I%27d%20like%20to%20book%20a%20demo."
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-full border border-white/15 bg-white/[0.05] hover:bg-white/[0.1] text-white font-semibold transition-all"
+              >
+                <Phone size={16} />
+                <span>Book a Demo</span>
+              </a>
+
+              <a
+                href="/enamalio/index.html"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-5 py-3 rounded-full border border-white/10 text-gray-300 hover:text-white hover:bg-white/[0.05] font-medium transition-all"
+              >
+                <span>Open Full Page</span>
+                <ExternalLink size={16} />
+              </a>
+            </div>
           </div>
         </motion.div>
 
