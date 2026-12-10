@@ -81,15 +81,20 @@ const Enamalio = () => {
         >
           <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6">
             <div>
-              <span className="inline-block mb-3 px-3 py-1 rounded-full bg-primary/20 border border-primary/30 text-primary text-xs font-medium">
-                Healthcare SaaS · Dental Clinic OS
-              </span>
+              <div className="flex flex-wrap items-center gap-2.5 mb-3">
+                <span className="inline-block px-3 py-1 rounded-full bg-primary/20 border border-primary/30 text-primary text-xs font-medium">
+                  Healthcare SaaS · Dental Clinic OS
+                </span>
+                <span className="inline-block px-3 py-1 rounded-full bg-cyan-500/15 border border-cyan-400/30 text-cyan-300 text-xs font-semibold">
+                  Starting from ₹5,999/year
+                </span>
+              </div>
               <h1 className="text-4xl md:text-5xl font-bold font-heading mb-3">
                 <span className="text-gradient">Enamalio</span>
               </h1>
               <p className="text-gray-400 max-w-2xl">
                 Offline-first dental clinic management software — patients, odontogram charting,
-                appointments, billing, stock, and staff in one desktop app.
+                appointments, billing, stock, and staff in one desktop app, starting from ₹5,999/year.
               </p>
             </div>
 
