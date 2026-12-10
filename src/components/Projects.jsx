@@ -42,16 +42,6 @@ const Projects = () => {
         "Website for an engineering company in Erode that does component sourcing, gearbox services and design.",
       liveUrl: "https://www.icubeengg.com",
     },
-    {
-      id: 5,
-      title: "Enamalio — Dental Clinic OS",
-      category: "Healthcare SaaS",
-      image: "/enamalio/assets/enamalio-logo.png",
-      description:
-        "Offline-first dental clinic management software with patient records, FDI odontogram charting, billing, and product demo video.",
-      liveUrl: "/enamalio",
-      isInternal: true,
-    },
   ];
 
   const containerVariants = {
