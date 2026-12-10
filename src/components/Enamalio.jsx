@@ -186,7 +186,7 @@ const Enamalio = () => {
             {
               icon: ShieldCheck,
               title: 'Clinic-Owned Data',
-              description: 'Encrypted local database on your PC with optional sync to your own Supabase cloud — starting from ₹5,999/year.',
+              description: 'Encrypted local database on your PC with optional sync to your own private cloud — starting from ₹5,999/year.',
             },
           ].map((item) => {
             const Icon = item.icon;

@@ -110,7 +110,7 @@
               "name": "Where is my patient data stored?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "On your clinic's computer, in an encrypted local database with verified backups. If you turn on cloud sync, your data goes to your clinic's own Supabase project — a cloud you create and control."
+                "text": "On your clinic's computer, in an encrypted local database with verified backups. If you turn on cloud sync, your data goes to your clinic's own private cloud — a cloud you create and control."
               }
             },
             {
@@ -118,7 +118,7 @@
               "name": "Do I need to pay extra for cloud storage?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "No vendor markup, ever. You can run fully offline with no cloud cost. If you choose sync, it uses your clinic's own Supabase project — typically within the free tier for a single clinic."
+                "text": "No vendor markup, ever. You can run fully offline with no cloud cost. If you choose sync, it connects to your clinic's own private cloud with zero vendor lock-in."
               }
             },
             {
@@ -721,7 +721,7 @@
 
           <div class="sync-diagram" aria-hidden="true">
             <div class="sync-node device-node">
-              <div class="node-head"><span><svg class="icon"><use href="#i-database"/></svg></span><div><strong>This clinic computer</strong><small>Encrypted local SQLite</small></div></div>
+              <div class="node-head"><span><svg class="icon"><use href="#i-database"/></svg></span><div><strong>This clinic computer</strong><small>Encrypted local database</small></div></div>
               <div class="node-rows">
                 <div><span>Patient records</span><span class="node-check">✓</span></div>
                 <div><span>Charting &amp; billing</span><span class="node-check">✓</span></div>
@@ -737,7 +737,7 @@
             </div>
 
             <div class="sync-node cloud-node">
-              <div class="node-head"><span><svg class="icon"><use href="#i-cloud"/></svg></span><div><strong>Your clinic's cloud</strong><small>Clinic-owned Supabase</small></div></div>
+              <div class="node-head"><span><svg class="icon"><use href="#i-cloud"/></svg></span><div><strong>Your clinic's cloud</strong><small>Clinic-owned private cloud</small></div></div>
               <div class="cloud-status"><span class="pulse-dot"></span> Syncs when online</div>
               <div class="cloud-meter"><span></span></div>
               <small class="cloud-note">Optional · you own the project</small>
@@ -807,7 +807,7 @@
           </div>
         </div>
 
-        <p class="pricing-footnote reveal">Launch pricing for a limited period. Applicable taxes, if any, extra. Cloud sync uses your clinic's own Supabase project — optional and typically within free-tier limits for a single clinic.</p>
+        <p class="pricing-footnote reveal">Launch pricing for a limited period. Applicable taxes, if any, extra. Optional cloud sync uses your clinic's own private cloud.</p>
       </div>
     </section>
 
@@ -841,14 +841,14 @@
               <span>Where is my patient data stored?</span>
               <span class="faq-icon"><svg class="icon"><use href="#i-chevron"/></svg></span>
             </button>
-            <div class="faq-answer"><p>On your clinic's computer, in an encrypted local database with verified backups. If you turn on cloud sync, your data goes to your clinic's own Supabase project — a cloud you create and control. Enamalio does not operate a shared central patient database.</p></div>
+            <div class="faq-answer"><p>On your clinic's computer, in an encrypted local database with verified backups. If you turn on cloud sync, your data goes to your clinic's own private cloud — a cloud you create and control. Enamalio does not operate a shared central patient database.</p></div>
           </div>
           <div class="faq-item">
             <button class="faq-question" aria-expanded="false">
               <span>Do I need to pay extra for cloud storage?</span>
               <span class="faq-icon"><svg class="icon"><use href="#i-chevron"/></svg></span>
             </button>
-            <div class="faq-answer"><p>No vendor markup, ever. You can run fully offline with no cloud cost. If you choose sync, it uses your clinic's own Supabase project — typically within the free tier for a single clinic. Larger clinics may outgrow free limits, and you'd pay Supabase directly, not us.</p></div>
+            <div class="faq-answer"><p>No vendor markup, ever. You can run fully offline with no cloud cost. If you choose sync, it connects to your clinic's own private cloud with zero vendor lock-in.</p></div>
           </div>
           <div class="faq-item">
             <button class="faq-question" aria-expanded="false">

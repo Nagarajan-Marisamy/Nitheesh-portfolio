@@ -20,7 +20,7 @@
 5. **Prescriptions & X-Ray Attachments**: Fast digital prescriptions and local image/radiograph storage.
 6. **Inventory & Stock Management**: Track dental consumables, batch alerts, and supplier usage.
 7. **Multi-Terminal Team & Role-Based Access**: Owner, dentist, receptionist, accountant, and read-only permissions across the clinic's local network.
-8. **Offline-First & Clinic-Owned Cloud Sync**: Runs 100% offline on an encrypted local database with verified backups. Optional cloud sync connects to the clinic's own Supabase project—no shared central vendor database.
+8. **Offline-First & Clinic-Owned Cloud Sync**: Runs 100% offline on an encrypted local database with verified backups. Optional cloud sync connects to your clinic's own private cloud—no shared central vendor database.
 
 ---
 
@@ -41,10 +41,10 @@ Yes — plans start from ₹5,999/year for the clinic suite, with custom options
 Completely. Patient registration, search, charting, appointments, prescriptions, and billing all run on your computer's local database. Changes queue up and sync automatically when you're back online.
 
 **Where is my patient data stored?**
-On your clinic's computer, in an encrypted local database with verified backups. If you turn on cloud sync, your data goes to your clinic's own Supabase project — a cloud you create and control. Enamalio does not operate a shared central patient database.
+On your clinic's computer, in an encrypted local database with verified backups. If you turn on cloud sync, your data goes to your clinic's own private cloud — a cloud you create and control. Enamalio does not operate a shared central patient database.
 
 **Do I need to pay extra for cloud storage?**
-No vendor markup, ever. You can run fully offline with no cloud cost. If you choose sync, it uses your clinic's own Supabase project — typically within the free tier for a single clinic.
+No vendor markup, ever. You can run fully offline with no cloud cost. If you choose sync, it connects to your clinic's own private cloud with zero vendor lock-in.
 
 **Can my whole team use it?**
 Yes. Enamalio supports multiple terminals and role-based access — owner, dentist, receptionist, accountant, and read-only — on the clinic's own network.

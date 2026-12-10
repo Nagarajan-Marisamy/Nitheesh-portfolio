@@ -11,7 +11,7 @@
 ### Key Enamalio Highlights
 - **Pricing**: Starting from ₹5,999/year (10-day free trial, no credit card required).
 - **Offline-First**: Patient registration, FDI odontogram charting, appointments, prescriptions, and billing work locally without internet and sync when online.
-- **Data Ownership**: Encrypted local database on the clinic's computer; optional cloud sync to the clinic's own Supabase project.
+- **Data Ownership**: Encrypted local database on the clinic's computer; optional sync to your clinic's own private cloud.
 - **Clinical & Admin Modules**: 32-tooth FDI odontogram, GST & UPI billing, WhatsApp reminders, inventory & stock tracking, X-ray attachments, and multi-terminal role-based staff access.
 - **Free Trial & Demo**: Call or WhatsApp `+91 99528 13588` (`https://wa.me/919952813588`).
 
