@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { ExternalLink, Play, Phone, MessageCircle } from 'lucide-react';
+import { ExternalLink, Play, Phone, MessageCircle, WifiOff, ShieldCheck, FileSpreadsheet, Stethoscope } from 'lucide-react';
 import SEO from './SEO';
 
 const enamalioStructuredData = {
@@ -158,6 +158,51 @@ const Enamalio = () => {
               Your browser does not support the video tag.
             </video>
           </div>
+        </motion.div>
+
+        {/* Key Highlights for Search & Visitors */}
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.2 }}
+          className="mt-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6"
+        >
+          {[
+            {
+              icon: WifiOff,
+              title: '100% Offline-First',
+              description: 'Register patients, chart teeth, and generate bills without internet — syncs automatically when back online.',
+            },
+            {
+              icon: Stethoscope,
+              title: 'FDI Odontogram Charting',
+              description: '32-tooth surface-level clinical charting with append-only history linked directly to treatments and billing.',
+            },
+            {
+              icon: FileSpreadsheet,
+              title: 'GST, UPI & Inventory',
+              description: 'Fast itemized billing, UPI tracking, digital prescriptions, X-ray attachments, and dental stock alerts.',
+            },
+            {
+              icon: ShieldCheck,
+              title: 'Clinic-Owned Data',
+              description: 'Encrypted local database on your PC with optional sync to your own Supabase cloud — starting from ₹5,999/year.',
+            },
+          ].map((item) => {
+            const Icon = item.icon;
+            return (
+              <div
+                key={item.title}
+                className="rounded-2xl bg-white/[0.03] border border-white/10 backdrop-blur-md p-6 hover:border-primary/40 transition-colors"
+              >
+                <div className="w-11 h-11 rounded-xl bg-primary/15 border border-primary/30 text-primary flex items-center justify-center mb-4">
+                  <Icon size={20} />
+                </div>
+                <h2 className="text-lg font-bold text-white mb-2">{item.title}</h2>
+                <p className="text-sm text-gray-400 leading-relaxed">{item.description}</p>
+              </div>
+            );
+          })}
         </motion.div>
       </div>
     </section>
