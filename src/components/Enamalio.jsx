@@ -110,7 +110,7 @@ const Enamalio = () => {
           initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.1 }}
-          className="mb-12 rounded-2xl bg-white/[0.03] border border-white/10 backdrop-blur-md p-4 md:p-6"
+          className="rounded-2xl bg-white/[0.03] border border-white/10 backdrop-blur-md p-4 md:p-6"
         >
           <div className="flex items-center gap-2 text-sm font-semibold text-primary mb-4">
             <Play size={16} />
@@ -131,20 +131,6 @@ const Enamalio = () => {
               Your browser does not support the video tag.
             </video>
           </div>
-        </motion.div>
-
-        {/* Embedded Enamalio Page */}
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.2 }}
-          className="rounded-2xl bg-white/[0.03] border border-white/10 backdrop-blur-md p-3 md:p-4"
-        >
-          <iframe
-            src="/enamalio/index.html"
-            title="Enamalio — Dental Clinic OS"
-            className="w-full h-[80vh] min-h-[640px] rounded-xl border border-white/10 bg-white"
-          />
         </motion.div>
       </div>
     </section>
